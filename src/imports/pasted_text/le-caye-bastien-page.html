@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Caye Bastien — Bastien Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0e0c;
+    --cream: #f5f1eb;
+    --warm-white: #faf8f5;
+    --terracotta: #8c4a2f;
+    --gold: #c9a96e;
+    --mid: #6b6560;
+    --border: rgba(15,14,12,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Crimson Pro', Georgia, serif;
+    background: var(--cream);
+    color: var(--ink);
+    cursor: none;
+    overflow-x: hidden;
+  }
+
+  /* cursor */
+  #cursor {
+    width: 10px; height: 10px;
+    background: var(--ink);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s ease, background 0.2s;
+  }
+  #cursor.hover { transform: translate(-50%,-50%) scale(3.5); background: var(--terracotta); }
+  .on-dark #cursor { background: var(--cream); }
+
+  /* nav */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 22px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 0.4s, border-color 0.4s;
+  }
+  nav.on-light { background: rgba(245,241,235,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  nav.on-dark  { background: rgba(15,14,12,0.88); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .nav-logo { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; }
+  nav.on-light .nav-logo { color: var(--ink); }
+  nav.on-dark  .nav-logo { color: var(--cream); }
+  .nav-back { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.2s; }
+  nav.on-light .nav-back { color: var(--mid); }
+  nav.on-dark  .nav-back { color: rgba(245,241,235,0.55); }
+  .nav-back:hover { border-color: currentColor; }
+
+  /* reveal */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── HERO — dark ── */
+  .hero {
+    background: var(--ink);
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    padding: 0 48px 64px;
+    position: relative;
+  }
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-top: 160px;
+    max-width: 900px;
+  }
+  .hero-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 32px;
+  }
+  .hero-title {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: clamp(52px, 8vw, 108px);
+    font-weight: 400; line-height: 0.95;
+    color: var(--cream); margin-bottom: 16px;
+  }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: 20px; font-weight: 300; line-height: 1.6;
+    color: rgba(245,241,235,0.65);
+    max-width: 540px; margin-top: 28px;
+  }
+  .hero-meta {
+    display: flex; gap: 48px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 32px; margin-top: 64px;
+  }
+  .meta-item { display: flex; flex-direction: column; gap: 6px; }
+  .meta-key { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(245,241,235,0.4); }
+  .meta-val { font-size: 13px; font-weight: 300; color: rgba(245,241,235,0.8); }
+
+  /* ── OVERVIEW — light ── */
+  .overview {
+    background: var(--warm-white);
+    padding: 120px 48px;
+  }
+  .two-col {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--mid); margin-bottom: 40px;
+  }
+  .overview-left h2 {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: clamp(34px, 4vw, 52px); font-weight: 400; line-height: 1.1;
+    color: var(--ink); margin-bottom: 28px;
+  }
+  .overview-left h2 em { font-style: italic; color: var(--terracotta); }
+  .body-text { font-size: 18px; font-weight: 300; line-height: 1.75; color: #3a3632; }
+  .body-text + .body-text { margin-top: 20px; }
+
+  .overview-right { padding-top: 64px; }
+  .stat-row {
+    display: flex; flex-direction: column; gap: 0;
+    border-top: 1px solid var(--border);
+  }
+  .stat-item {
+    display: grid; grid-template-columns: 140px 1fr;
+    gap: 24px; padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .stat-key { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); padding-top: 3px; }
+  .stat-val { font-size: 15px; font-weight: 300; line-height: 1.5; color: var(--ink); }
+
+  /* ── LOGO PLACEHOLDER — dark ── */
+  .visual-dark {
+    background: var(--ink);
+    padding: 120px 48px;
+  }
+  .visual-dark .section-label { color: rgba(245,241,235,0.35); }
+  .visual-dark .section-label-title {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: clamp(28px, 3vw, 40px); font-weight: 400; line-height: 1.2;
+    color: var(--cream); margin-bottom: 64px; max-width: 600px;
+  }
+  .visual-dark .section-label-title em { font-style: italic; color: var(--gold); }
+  .placeholder-grid {
+    display: grid; gap: 2px;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .placeholder-grid.two { grid-template-columns: 1fr 1fr; }
+  .placeholder-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+  .placeholder-grid.hero-split { grid-template-columns: 2fr 1fr; }
+  .placeholder {
+    background: rgba(255,255,255,0.04);
+    border: 1px dashed rgba(255,255,255,0.12);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 40px 24px;
+    min-height: 240px;
+    gap: 12px;
+  }
+  .placeholder.tall { min-height: 380px; }
+  .placeholder.short { min-height: 160px; }
+  .ph-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: rgba(255,255,255,0.25);
+  }
+  .ph-desc { font-size: 13px; font-weight: 300; color: rgba(255,255,255,0.15); line-height: 1.5; }
+
+  /* light placeholders */
+  .visual-light {
+    background: var(--cream);
+    padding: 120px 48px;
+  }
+  .visual-light .section-label-title {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: clamp(28px, 3vw, 40px); font-weight: 400; line-height: 1.2;
+    color: var(--ink); margin-bottom: 64px; max-width: 600px;
+  }
+  .visual-light .section-label-title em { font-style: italic; color: var(--terracotta); }
+  .placeholder-light {
+    background: rgba(0,0,0,0.03);
+    border: 1px dashed rgba(0,0,0,0.14);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 40px 24px;
+    min-height: 240px; gap: 12px;
+  }
+  .placeholder-light.tall { min-height: 380px; }
+  .placeholder-light.short { min-height: 160px; }
+  .ph-label-light {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: rgba(0,0,0,0.22);
+  }
+  .ph-desc-light { font-size: 13px; font-weight: 300; color: rgba(0,0,0,0.18); line-height: 1.5; }
+
+  /* ── STRATEGY — light ── */
+  .strategy {
+    background: var(--warm-white);
+    padding: 120px 48px;
+  }
+  .strategy-inner { max-width: 1100px; margin: 0 auto; }
+  .strategy-title {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: clamp(34px, 4vw, 52px); font-weight: 400; line-height: 1.1;
+    color: var(--ink); margin-bottom: 64px; max-width: 700px;
+  }
+  .strategy-title em { font-style: italic; color: var(--terracotta); }
+  .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); }
+  .pillar {
+    background: var(--warm-white);
+    padding: 40px 36px;
+  }
+  .pillar-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--mid); margin-bottom: 16px;
+  }
+  .pillar h3 {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 22px; font-weight: 400; line-height: 1.2;
+    color: var(--ink); margin-bottom: 14px;
+  }
+  .pillar p { font-size: 16px; font-weight: 300; line-height: 1.7; color: #4a4642; }
+
+  /* ── REFRAME — dark ── */
+  .reframe {
+    background: var(--ink);
+    padding: 120px 48px;
+  }
+  .reframe-inner { max-width: 800px; margin: 0 auto; text-align: center; }
+  .reframe-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 40px;
+  }
+  .reframe-quote {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: clamp(28px, 4vw, 52px); font-weight: 400; line-height: 1.2;
+    color: var(--cream); margin-bottom: 32px;
+  }
+  .reframe-quote em { font-style: italic; color: var(--gold); }
+  .reframe-body { font-size: 18px; font-weight: 300; line-height: 1.75; color: rgba(245,241,235,0.62); max-width: 600px; margin: 0 auto; }
+
+  /* ── DELIVERABLES — light ── */
+  .deliverables {
+    background: var(--cream);
+    padding: 120px 48px;
+  }
+  .deliverables-inner { max-width: 1100px; margin: 0 auto; }
+  .deliverables-title {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: clamp(34px, 4vw, 52px); font-weight: 400; line-height: 1.1;
+    color: var(--ink); margin-bottom: 64px;
+  }
+  .deliverables-title em { font-style: italic; color: var(--terracotta); }
+  .deliverable-list { display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--border); }
+  .deliverable-item {
+    display: grid; grid-template-columns: 60px 1fr 1fr;
+    gap: 32px; padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+  .d-num { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: var(--mid); padding-top: 3px; }
+  .d-title { font-size: 17px; font-weight: 400; color: var(--ink); line-height: 1.4; }
+  .d-desc { font-size: 15px; font-weight: 300; color: var(--mid); line-height: 1.6; }
+
+  /* ── REFLECTION — dark ── */
+  .reflection {
+    background: var(--ink);
+    padding: 120px 48px;
+  }
+  .reflection-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .reflection-left h2 {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: clamp(28px, 3.5vw, 46px); font-weight: 400; line-height: 1.15;
+    color: var(--cream); margin-bottom: 28px;
+  }
+  .reflection-left h2 em { font-style: italic; color: var(--gold); }
+  .reflection-left p { font-size: 18px; font-weight: 300; line-height: 1.75; color: rgba(245,241,235,0.62); }
+  .reflection-left p + p { margin-top: 20px; }
+  .reflection-right { padding-top: 20px; }
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(245,241,235,0.5);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 8px 14px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 40px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-credit { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(245,241,235,0.3); }
+  .footer-next { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(245,241,235,0.4); text-decoration: none; border-bottom: 1px solid transparent; transition: color 0.2s, border-color 0.2s; }
+  .footer-next:hover { color: var(--cream); border-color: var(--cream); }
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+
+<nav id="mainNav" class="on-dark">
+  <a class="nav-logo" href="#">Bastien Design</a>
+  <a class="nav-back" href="#">← All Work</a>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" data-theme="dark">
+  <div class="hero-content">
+    <p class="hero-label reveal">Brand Identity — Hospitality — 2024–2025</p>
+    <h1 class="hero-title reveal">Le Caye<br><em>Bastien.</em></h1>
+    <p class="hero-sub reveal">A luxury boutique hotel concept rooted in Haitian cultural identity. Designed as a narrative intervention — repositioning Jacmel as a destination of design, artistry, and depth within the global luxury conversation.</p>
+    <div class="hero-meta reveal">
+      <div class="meta-item">
+        <span class="meta-key">Studio</span>
+        <span class="meta-val">Bastien Design</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-key">Category</span>
+        <span class="meta-val">Hospitality Branding</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-key">Location</span>
+        <span class="meta-val">Jacmel, Haiti</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-key">Status</span>
+        <span class="meta-val">Concept — 2025</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── OVERVIEW ── -->
+<section class="overview" data-theme="light">
+  <div class="two-col">
+    <div class="overview-left reveal">
+      <p class="section-label">01 — The Brief</p>
+      <h2>The problem is not<br>a lack of culture.<br><em>It is a lack of representation.</em></h2>
+      <p class="body-text">Haiti holds one of the richest cultural and architectural histories in the Caribbean. Jacmel's gingerbread structures, its carnival tradition, its craft lineage in ceramics, papier-mache, and ironwork — none of it is obscure. What is absent is a hospitality framework capable of holding that richness at the level it deserves.</p>
+      <p class="body-text">The existing landscape offers two unsatisfying options: generic tropical minimalism that erases local identity, or colonial nostalgia that misreads it entirely. Neither reflects what Jacmel actually is. Le Caye Bastien was conceived to fill that gap — a luxury property that does not import an aesthetic from elsewhere, but builds one directly from the city it occupies.</p>
+    </div>
+    <div class="overview-right reveal">
+      <div class="stat-row">
+        <div class="stat-item">
+          <span class="stat-key">Property Type</span>
+          <span class="stat-val">Luxury boutique hotel — cultural identity property</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-key">Setting</span>
+          <span class="stat-val">Bord de Mer — Jacmel waterfront</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-key">Sub-brand</span>
+          <span class="stat-val">Bar Noua — cocktail bar and lounge</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-key">Scope</span>
+          <span class="stat-val">Brand identity, naming, visual language, environmental direction</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-key">Designer</span>
+          <span class="stat-val">Patricia Germain — Bastien Design</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── LOGO PLACEHOLDER — dark ── -->
+<section class="visual-dark" data-theme="dark">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <p class="section-label reveal">02 — Identity System</p>
+    <p class="visual-dark section-label-title reveal">The mark.<br><em>The full suite.</em></p>
+    <div class="placeholder-grid hero-split reveal" style="margin-bottom: 2px;">
+      <div class="placeholder tall">
+        <span class="ph-label">Primary Logo</span>
+        <span class="ph-desc">Le Caye Bastien wordmark — primary lockup</span>
+      </div>
+      <div class="placeholder tall">
+        <span class="ph-label">Icon Mark</span>
+        <span class="ph-desc">Symbol / monogram</span>
+      </div>
+    </div>
+    <div class="placeholder-grid three reveal">
+      <div class="placeholder short">
+        <span class="ph-label">Color Palette</span>
+        <span class="ph-desc">Brand color system</span>
+      </div>
+      <div class="placeholder short">
+        <span class="ph-label">Typography</span>
+        <span class="ph-desc">Display and body typefaces</span>
+      </div>
+      <div class="placeholder short">
+        <span class="ph-label">Reversed / Light Variant</span>
+        <span class="ph-desc">Logo on dark ground</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STRATEGY — light ── -->
+<section class="strategy" data-theme="light">
+  <div class="strategy-inner">
+    <p class="section-label reveal">03 — Strategic Foundation</p>
+    <h2 class="strategy-title reveal">The thinking<br>behind the<br><em>identity.</em></h2>
+    <div class="pillars reveal">
+      <div class="pillar">
+        <p class="pillar-num">01</p>
+        <h3>Architectural Reference</h3>
+        <p>Jacmel's gingerbread structures are one of the Caribbean's most distinctive built traditions. The identity draws from their proportion, ornamentation, and materiality — translated into a visual language that is modern in restraint but specific in origin. Wrought iron, natural wood, and handcrafted texture are not decorative choices. They are the source material.</p>
+      </div>
+      <div class="pillar">
+        <p class="pillar-num">02</p>
+        <h3>Narrative Intervention</h3>
+        <p>Haiti's representation in global hospitality has been shaped by disaster imagery and poverty-centered storytelling. Le Caye Bastien is a direct counter-argument. Every design decision — from the name to the color system to the spatial language — is an act of reframing. The brand does not ignore context. It redirects it.</p>
+      </div>
+      <div class="pillar">
+        <p class="pillar-num">03</p>
+        <h3>Culinary as Identity</h3>
+        <p>The hotel's culinary programming is part of the brand system, not an afterthought to it. Traditional Haitian dishes are reinterpreted through a fine dining lens that respects heritage while elevating presentation and technique. Indigenous ingredients anchor the cocktail program. Food and drink become a form of cultural storytelling at every service.</p>
+      </div>
+      <div class="pillar">
+        <p class="pillar-num">04</p>
+        <h3>Diaspora as Audience</h3>
+        <p>Le Caye Bastien serves two audiences simultaneously. For the international traveler, it introduces Haiti as a destination of design excellence and artistic depth. For the Haitian diaspora, it provides something more specific: a space of pride and reconnection — a place that reflects identity through luxury rather than through struggle.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MOCKUPS LIGHT ── -->
+<section class="visual-light" data-theme="light">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <p class="section-label reveal">04 — Brand in Context</p>
+    <p class="visual-light section-label-title reveal">The identity<br>at <em>full scale.</em></p>
+    <div class="placeholder-grid two reveal" style="margin-bottom: 2px;">
+      <div class="placeholder-light tall">
+        <span class="ph-label-light">Environmental Mockup</span>
+        <span class="ph-desc-light">Signage / facade application</span>
+      </div>
+      <div class="placeholder-light tall">
+        <span class="ph-label-light">Print Collateral</span>
+        <span class="ph-desc-light">Key card, welcome card, stationery</span>
+      </div>
+    </div>
+    <div class="placeholder-grid three reveal">
+      <div class="placeholder-light short">
+        <span class="ph-label-light">Menu System</span>
+        <span class="ph-desc-light">Restaurant / room service menu</span>
+      </div>
+      <div class="placeholder-light short">
+        <span class="ph-label-light">Digital Touchpoint</span>
+        <span class="ph-desc-light">App or booking screen</span>
+      </div>
+      <div class="placeholder-light short">
+        <span class="ph-label-light">Brand Pattern</span>
+        <span class="ph-desc-light">Textile / surface application</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BAR NOUA — dark ── -->
+<section class="visual-dark" data-theme="dark">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <p class="section-label reveal">05 — Bar Noua</p>
+    <p class="visual-dark section-label-title reveal">The cocktail bar.<br><em>Its own world.</em></p>
+    <p class="reveal" style="font-size: 18px; font-weight: 300; line-height: 1.75; color: rgba(245,241,235,0.62); max-width: 600px; margin-bottom: 64px;">Bar Noua carries the Le Caye Bastien identity into a different register. Where the hotel operates through architectural restraint and cultural precision, the bar leans into warmth, intimacy, and the specific energy of a Jacmel evening. Indigenous ingredients drive the cocktail program — the same commitment to Haitian flavor profiles that runs through the hotel's culinary programming, now expressed through contemporary mixology. The visual identity shares the parent brand's DNA while claiming its own tone: darker, more nocturnal, calibrated for a different hour.</p>
+    <div class="placeholder-grid two reveal" style="margin-bottom: 2px;">
+      <div class="placeholder tall">
+        <span class="ph-label">Bar Noua Logo</span>
+        <span class="ph-desc">Sub-brand wordmark — primary and reversed</span>
+      </div>
+      <div class="placeholder tall">
+        <span class="ph-label">Menu / Cocktail Card</span>
+        <span class="ph-desc">Bar Noua branded collateral</span>
+      </div>
+    </div>
+    <div class="placeholder-grid two reveal">
+      <div class="placeholder short">
+        <span class="ph-label">Glassware / Coaster Mockup</span>
+        <span class="ph-desc">Brand on bar surfaces</span>
+      </div>
+      <div class="placeholder short">
+        <span class="ph-label">Atmosphere / Environmental</span>
+        <span class="ph-desc">Interior application</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── REFRAME ── -->
+<section class="reframe" data-theme="dark">
+  <div class="reframe-inner reveal">
+    <p class="reframe-eyebrow">The Reframe</p>
+    <p class="reframe-quote">Haiti's richness exists.<br>What was missing was a<br><em>framework to hold it.</em></p>
+    <p class="reframe-body">Le Caye Bastien does not ask international audiences to reconsider Haiti by explaining its history. It demonstrates it — through every material choice, every spatial decision, every dish and drink. The brand is the argument. Jacmel has always had something extraordinary to offer. This is what it looks like when that offer is made at full confidence.</p>
+  </div>
+</section>
+
+<!-- ── DELIVERABLES ── -->
+<section class="deliverables" data-theme="light">
+  <div class="deliverables-inner">
+    <p class="section-label reveal">06 — Deliverables</p>
+    <h2 class="deliverables-title reveal">What was<br><em>produced.</em></h2>
+    <div class="deliverable-list reveal">
+      <div class="deliverable-item">
+        <span class="d-num">01</span>
+        <span class="d-title">Brand Strategy & Positioning</span>
+        <span class="d-desc">Property positioning, cultural research, competitive analysis, audience definition</span>
+      </div>
+      <div class="deliverable-item">
+        <span class="d-num">02</span>
+        <span class="d-title">Primary Identity System</span>
+        <span class="d-desc">Wordmark, icon mark, logo suite, color system, typography guidelines</span>
+      </div>
+      <div class="deliverable-item">
+        <span class="d-num">03</span>
+        <span class="d-title">Environmental Brand Direction</span>
+        <span class="d-desc">Signage, facade, interior application guidelines</span>
+      </div>
+      <div class="deliverable-item">
+        <span class="d-num">04</span>
+        <span class="d-title">Print Collateral System</span>
+        <span class="d-desc">Key card, stationery, welcome card, menu system</span>
+      </div>
+      <div class="deliverable-item">
+        <span class="d-num">05</span>
+        <span class="d-title">Bar Noua Sub-brand Identity</span>
+        <span class="d-desc">Logo, color variant, cocktail menu, bar collateral</span>
+      </div>
+      <div class="deliverable-item">
+        <span class="d-num">06</span>
+        <span class="d-title">Brand Guidelines Document</span>
+        <span class="d-desc">Usage rules, color values, type hierarchy, do and don't reference</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── REFLECTION — dark ── -->
+<section class="reflection" data-theme="dark">
+  <div class="reflection-inner">
+    <div class="reflection-left reveal">
+      <h2>Design as<br><em>reclamation.</em></h2>
+      <p>Designing an identity for a Haitian luxury property means engaging directly with a representational problem. Haiti is one of the most culturally layered nations in the Western hemisphere. It is also one of the most consistently misrepresented in the contexts that shape international perception — travel media, hospitality design, tourism infrastructure. That imbalance does not resolve itself. Someone has to design against it.</p>
+      <p>Le Caye Bastien was built on the premise that Haitian identity belongs confidently within the global luxury conversation — not as an exotic reference, not as a redemption narrative, but as a fully realized design position. The Haitian diaspora deserves a space that reflects its culture through excellence. That is what this project was built to be.</p>
+    </div>
+    <div class="reflection-right reveal">
+      <div class="tag-cloud">
+        <span class="tag">Hospitality Branding</span>
+        <span class="tag">Cultural Identity</span>
+        <span class="tag">Logo Design</span>
+        <span class="tag">Environmental Branding</span>
+        <span class="tag">Brand Strategy</span>
+        <span class="tag">Sub-brand Architecture</span>
+        <span class="tag">Print Collateral</span>
+        <span class="tag">Caribbean Heritage</span>
+        <span class="tag">Haitian Design</span>
+        <span class="tag">Quiet Luxury</span>
+        <span class="tag">Jacmel</span>
+        <span class="tag">Place-Based Branding</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-credit">Bastien Design · Le Caye Bastien + Bar Noua · Concept 2025</span>
+  <a href="#" class="footer-next">Next Project →</a>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+  });
+
+  const nav = document.getElementById('mainNav');
+  const sections = document.querySelectorAll('[data-theme]');
+  function updateNav() {
+    const scrollY = window.scrollY;
+    let current = 'dark';
+    sections.forEach(s => {
+      const top = s.offsetTop - 80;
+      if (scrollY >= top) current = s.dataset.theme;
+    });
+    nav.className = 'on-' + current;
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anju — Bastien Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #3C3A36;
+    --cream: #DCC6A2;
+    --warm-white: #f5ede0;
+    --accent: #98A882;
+    --accent-warm: #B4602B;
+    --gold: #C47E42;
+    --mid: #6b6560;
+    --border: rgba(60,58,54,0.14);
+    --page-bg: #faf7f2;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Crimson Pro', Georgia, serif; background: var(--page-bg); color: var(--ink); cursor: none; overflow-x: hidden; }
+
+  #cursor { width: 10px; height: 10px; background: var(--ink); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: transform 0.15s, background 0.2s; }
+  #cursor.hover { transform: translate(-50%,-50%) scale(3.5); background: var(--accent-warm); }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 22px 48px; display: flex; align-items: center; justify-content: space-between; transition: background 0.4s, border-color 0.4s; }
+  nav.on-light { background: rgba(250,247,242,0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  nav.on-dark  { background: rgba(60,58,54,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(220,198,162,0.1); }
+  .nav-logo { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; }
+  nav.on-light .nav-logo { color: var(--ink); }
+  nav.on-dark  .nav-logo { color: var(--cream); }
+  .nav-back { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.2s; }
+  nav.on-light .nav-back { color: var(--mid); }
+  nav.on-dark  .nav-back { color: rgba(220,198,162,0.55); }
+  .nav-back:hover { border-color: currentColor; }
+
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* HERO — dark charcoal */
+  .hero { background: #3C3A36; min-height: 100vh; display: grid; grid-template-rows: 1fr auto; padding: 0 48px 64px; }
+  .hero-content { display: flex; flex-direction: column; justify-content: flex-end; padding-top: 160px; max-width: 900px; }
+  .hero-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: #C47E42; margin-bottom: 32px; }
+  .hero-title { font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(72px, 12vw, 140px); font-weight: 400; line-height: 0.9; color: #DCC6A2; margin-bottom: 16px; }
+  .hero-title em { font-style: italic; color: #C47E42; display: block; }
+  .hero-sub { font-size: 20px; font-weight: 300; line-height: 1.6; color: rgba(220,198,162,0.7); max-width: 540px; margin-top: 28px; }
+  .hero-meta { display: flex; gap: 48px; border-top: 1px solid rgba(220,198,162,0.15); padding-top: 32px; margin-top: 64px; }
+  .meta-item { display: flex; flex-direction: column; gap: 6px; }
+  .meta-key { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(220,198,162,0.38); }
+  .meta-val { font-size: 13px; font-weight: 300; color: rgba(220,198,162,0.82); }
+
+  /* OVERVIEW — light */
+  .overview { background: var(--warm-white); padding: 120px 48px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; max-width: 1100px; margin: 0 auto; }
+  .section-label { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mid); margin-bottom: 40px; }
+  .overview-left h2 { font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(34px, 4vw, 52px); font-weight: 400; line-height: 1.1; color: var(--ink); margin-bottom: 28px; }
+  .overview-left h2 em { font-style: italic; color: var(--accent); }
+  .body-text { font-size: 18px; font-weight: 300; line-height: 1.75; color: #3a3632; }
+  .body-text + .body-text { margin-top: 20px; }
+  .overview-right { padding-top: 64px; }
+  .stat-row { display: flex; flex-direction: column; border-top: 1px solid var(--border); }
+  .stat-item { display: grid; grid-template-columns: 140px 1fr; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--border); }
+  .stat-key { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); padding-top: 3px; }
+  .stat-val { font-size: 15px; font-weight: 300; line-height: 1.5; color: var(--ink); }
+
+  /* RESEARCH — dark */
+  .research { background: var(--ink); padding: 120px 48px; }
+  .research-inner { max-width: 1100px; margin: 0 auto; }
+  .research .section-label { color: rgba(245,241,235,0.35); }
+  .research-title { font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(34px, 4vw, 52px); font-weight: 400; line-height: 1.1; color: var(--cream); margin-bottom: 64px; max-width: 700px; }
+  .research-title em { font-style: italic; color: var(--gold); }
+  .research-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.08); }
+  .research-cell { background: var(--ink); padding: 40px 36px; }
+  .cell-num { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(245,241,235,0.3); margin-bottom: 16px; }
+  .cell-title { font-family: 'DM Serif Display', Georgia, serif; font-size: 22px; font-weight: 400; color: var(--cream); margin-bottom: 14px; }
+  .cell-body { font-size: 16px; font-weight: 300; line-height: 1.7; color: rgba(245,241,235,0.58); }
+
+  /* VISUAL DARK */
+  .visual-dark { background: var(--ink); padding: 120px 48px; }
+  .visual-dark .section-label { color: rgba(245,241,235,0.35); }
+  .section-label-title { font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(28px, 3vw, 40px); font-weight: 400; line-height: 1.2; color: var(--cream); margin-bottom: 64px; max-width: 600px; }
+  .section-label-title em { font-style: italic; color: var(--gold); }
+  .placeholder-grid { display: grid; gap: 2px; max-width: 1100px; margin: 0 auto; }
+  .placeholder-grid.two { grid-template-columns: 1fr 1fr; }
+  .placeholder-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+  .placeholder-grid.hero-split { grid-template-columns: 2fr 1fr; }
+  .placeholder { background: rgba(255,255,255,0.04); border: 1px dashed rgba(255,255,255,0.12); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 24px; min-height: 240px; gap: 12px; }
+  .placeholder.tall { min-height: 380px; }
+  .placeholder.short { min-height: 160px; }
+  .ph-label { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.25); }
+  .ph-desc { font-size: 13px; font-weight: 300; color: rgba(255,255,255,0.15); line-height: 1.5; }
+
+  /* VISUAL LIGHT */
+  .visual-light { background: var(--cream); padding: 120px 48px; }
+  .light-section-title { font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(28px, 3vw, 40px); font-weight: 400; line-height: 1.2; color: var(--ink); margin-bottom: 64px; max-width: 600px; }
+  .light-section-title em { font-style: italic; color: var(--accent); }
+  .placeholder-light { background: rgba(0,0,0,0.03); border: 1px dashed rgba(0,0,0,0.14); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 24px; min-height: 240px; gap: 12px; }
+  .placeholder-light.tall { min-height: 380px; }
+  .placeholder-light.short { min-height: 160px; }
+  .ph-label-light { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(0,0,0,0.22); }
+  .ph-desc-light { font-size: 13px; font-weight: 300; color: rgba(0,0,0,0.18); line-height: 1.5; }
+
+  /* REFRAME */
+  .reframe { background: var(--accent); padding: 120px 48px; }
+  .reframe-inner { max-width: 800px; margin: 0 auto; text-align: center; }
+  .reframe-eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 40px; }
+  .reframe-quote { font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(28px, 4vw, 52px); font-weight: 400; line-height: 1.2; color: var(--cream); margin-bottom: 32px; }
+  .reframe-quote em { font-style: italic; color: var(--gold); }
+  .reframe-body { font-size: 18px; font-weight: 300; line-height: 1.75; color: rgba(245,241,235,0.62); max-width: 600px; margin: 0 auto; }
+
+  /* DELIVERABLES */
+  .deliverables { background: var(--warm-white); padding: 120px 48px; }
+  .deliverables-inner { max-width: 1100px; margin: 0 auto; }
+  .deliverables-title { font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(34px, 4vw, 52px); font-weight: 400; line-height: 1.1; color: var(--ink); margin-bottom: 64px; }
+  .deliverables-title em { font-style: italic; color: var(--accent); }
+  .deliverable-list { display: flex; flex-direction: column; border-top: 1px solid var(--border); }
+  .deliverable-item { display: grid; grid-template-columns: 60px 1fr 1fr; gap: 32px; padding: 28px 0; border-bottom: 1px solid var(--border); align-items: start; }
+  .d-num { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: var(--mid); padding-top: 3px; }
+  .d-title { font-size: 17px; font-weight: 400; color: var(--ink); line-height: 1.4; }
+  .d-desc { font-size: 15px; font-weight: 300; color: var(--mid); line-height: 1.6; }
+
+  /* REFLECTION */
+  .reflection { background: var(--ink); padding: 120px 48px; }
+  .reflection-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .reflection-left h2 { font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(28px, 3.5vw, 46px); font-weight: 400; line-height: 1.15; color: var(--cream); margin-bottom: 28px; }
+  .reflection-left h2 em { font-style: italic; color: var(--gold); }
+  .reflection-left p { font-size: 18px; font-weight: 300; line-height: 1.75; color: rgba(245,241,235,0.62); }
+  .reflection-left p + p { margin-top: 20px; }
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 20px; }
+  .tag { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(245,241,235,0.5); border: 1px solid rgba(255,255,255,0.1); padding: 8px 14px; }
+
+  footer { background: var(--ink); border-top: 1px solid rgba(255,255,255,0.08); padding: 40px 48px; display: flex; align-items: center; justify-content: space-between; }
+  .footer-credit { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(245,241,235,0.3); }
+  .footer-next { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(245,241,235,0.4); text-decoration: none; border-bottom: 1px solid transparent; transition: color 0.2s, border-color 0.2s; }
+  .footer-next:hover { color: var(--cream); border-color: var(--cream); }
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+
+<nav id="mainNav" class="on-dark">
+  <a class="nav-logo" href="#">Bastien Design</a>
+  <a class="nav-back" href="#">← All Work</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" data-theme="dark">
+  <div class="hero-content">
+    <p class="hero-label reveal">Brand Identity — Hospitality — 2024–2025</p>
+    <h1 class="hero-title reveal">Anju<em>안주</em></h1>
+    <p class="hero-sub reveal">A Korean bar and lounge rooted in tradition and reinterpreted through a modern New York lens. Not just a place to drink. A place to gather, to share, and to linger.</p>
+    <div class="hero-meta reveal">
+      <div class="meta-item">
+        <span class="meta-key">Studio</span>
+        <span class="meta-val">Bastien Design</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-key">Category</span>
+        <span class="meta-val">F&B Brand Identity</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-key">Tagline</span>
+        <span class="meta-val">What makes the night last longer</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-key">Status</span>
+        <span class="meta-val">Concept — 2025</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section class="overview" data-theme="light">
+  <div class="two-col">
+    <div class="overview-left reveal">
+      <p class="section-label">01 — The Brief</p>
+      <h2>The Korean table<br><em>in New York.</em></h2>
+      <p class="body-text">Anju is the Korean word for food traditionally eaten alongside drinks. Not an afterthought, not bar snacks. Shared dishes, small plates, the culture of sitting with people for a long time, ordering more, drinking well, talking. The name is not a concept. It is the thing itself.</p>
+      <p class="body-text">Founded by a Korean American owner seeking to reconnect with cultural roots, ANJU brings elevated Korean bar food, thoughtful cocktails, and design-forward hospitality to New York City. The brief was to build a brand that could hold all of that without explaining it.</p>
+    </div>
+    <div class="overview-right reveal">
+      <div class="stat-row">
+        <div class="stat-item">
+          <span class="stat-key">Concept</span>
+          <span class="stat-val">Modern Korean bar and lounge — Brooklyn, NY</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-key">Primary Audience</span>
+          <span class="stat-val">Korean American millennials and Gen Z, ages 23–40</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-key">Scope</span>
+          <span class="stat-val">Brand strategy, identity system, Instagram and email campaign, SURI soju sub-brand and packaging</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-key">Sub-brand</span>
+          <span class="stat-val">SURI — house soju cocktail brand with Minhwa art integration</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-key">Designer</span>
+          <span class="stat-val">Patricia Germain — Bastien Design</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM + SOLUTION — dark -->
+<section class="research" data-theme="dark">
+  <div class="research-inner">
+    <p class="section-label reveal">02 — Problem and Solution</p>
+    <h2 class="research-title reveal">The gap this<br>brand exists<br><em>to fill.</em></h2>
+    <div class="research-grid reveal">
+      <div class="research-cell">
+        <p class="cell-num">The Problem</p>
+        <p class="cell-title">No space that holds both identities at once.</p>
+        <p class="cell-body">In New York City, Korean American millennials and Gen Z lack a modern nightlife space that reflects both their cultural identity and their present lives. Traditional Korean venues feel dated. Mainstream bars feel disconnected. And the ritual of anju — shared dishes eaten alongside drink as an act of connection — has been reduced to an afterthought. There is nowhere that holds both worlds without flattening either.</p>
+      </div>
+      <div class="research-cell">
+        <p class="cell-num">The Solution</p>
+        <p class="cell-title">ANJU restores the ritual.</p>
+        <p class="cell-body">A Korean bar and lounge where elevated anju, soju, and craft cocktails exist alongside design rooted in hanok architecture and Korean material culture. A space that feels Korean without being themed, modern without erasing heritage, and intentional from every detail forward. Korean at heart. New York in spirit. Not explained. Felt.</p>
+      </div>
+      <div class="research-cell">
+        <p class="cell-num">Cultural Context</p>
+        <p class="cell-title">Anju culture.</p>
+        <p class="cell-body">In Korea, you do not drink without eating. Anju is not a side dish — it is the equal counterpart to the drink. The social ritual of ordering, sharing, refilling, and staying is the whole experience. The brand carries that ethic in its visual register, not just its name.</p>
+      </div>
+      <div class="research-cell">
+        <p class="cell-num">Design Reference</p>
+        <p class="cell-title">Hanok and Korean material culture.</p>
+        <p class="cell-body">Korean traditional patterns, hanok architectural elements — rooflines, joinery, lattice work — and ceramic and stoneware textures are the visual source material. Abstracted and modernized, never literal. The palette itself is pulled from the materials: ceramics, wood, copper, soju bottle glass.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLOR PALETTE — light -->
+<section class="overview" data-theme="light">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <p class="section-label reveal">03 — Brand Color Palette</p>
+    <h2 class="overview-left reveal" style="font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(28px,3vw,42px); font-weight:400; line-height:1.1; color: var(--ink); margin-bottom: 48px;">Sourced from<br><em style="font-style:italic; color:#B4602B;">the materials.</em></h2>
+    <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; margin-bottom: 32px;" class="reveal">
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div style="background:#B4602B; height:140px;"></div>
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:0.12em; text-transform:uppercase; color:var(--mid);">Burnt Ochre</span>
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink);">#B4602B</span>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div style="background:#3C3A36; height:140px;"></div>
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:0.12em; text-transform:uppercase; color:var(--mid);">Warm Charcoal</span>
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink);">#3C3A36</span>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div style="background:#98A882; height:140px;"></div>
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:0.12em; text-transform:uppercase; color:var(--mid);">Jade Bottle Green</span>
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink);">#98A882</span>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div style="background:#DCC6A2; height:140px; border: 1px solid rgba(60,58,54,0.1);"></div>
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:0.12em; text-transform:uppercase; color:var(--mid);">Toasted Sesame Beige</span>
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink);">#DCC6A2</span>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div style="background:#C47E42; height:140px;"></div>
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:0.12em; text-transform:uppercase; color:var(--mid);">Copper Accent</span>
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink);">#C47E42</span>
+      </div>
+    </div>
+    <p class="reveal" style="font-size:16px; font-weight:300; line-height:1.75; color:var(--mid); max-width:680px;">The palette reflects warmth, earth, and night. Inspired by ceramics, wood, metal, and soju bottles. No cool tones. Every color is tactile — something you could find on a surface in the space.</p>
+  </div>
+</section>
+
+<!-- LOGO — dark -->
+<section class="visual-dark" data-theme="dark">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <p class="section-label reveal">04 — Identity System</p>
+    <p class="section-label-title reveal">The mark.<br><em>The full suite.</em></p>
+    <div class="placeholder-grid hero-split reveal" style="margin-bottom: 2px;">
+      <div class="placeholder tall">
+        <span class="ph-label">Anju Primary Logo</span>
+        <span class="ph-desc">Hanok-inspired beam crest + bold Hangul wordmark (안주) + clean English logotype — architectural, symmetrical</span>
+      </div>
+      <div class="placeholder tall">
+        <span class="ph-label">Icon / Symbol</span>
+        <span class="ph-desc">Standalone hanok crest mark</span>
+      </div>
+    </div>
+    <div class="placeholder-grid three reveal">
+      <div class="placeholder short">
+        <span class="ph-label">Typography Specimen</span>
+        <span class="ph-desc">Rounded sans-serif (primary) + light serif (menus, editorial)</span>
+      </div>
+      <div class="placeholder short">
+        <span class="ph-label">Pattern / Texture System</span>
+        <span class="ph-desc">Minhwa-derived decorative elements — abstracted, not literal</span>
+      </div>
+      <div class="placeholder short">
+        <span class="ph-label">Logo on Material</span>
+        <span class="ph-desc">Mark on ceramic, copper, dark ground</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SURI — light -->
+<section class="visual-light" data-theme="light">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <p class="section-label reveal">05 — SURI Soju</p>
+    <p class="light-section-title reveal">The product<br>within the<br><em>brand.</em></p>
+    <p class="reveal" style="font-size: 18px; font-weight: 300; line-height: 1.75; color: #4a4642; max-width: 640px; margin-bottom: 64px;">SURI is Anju's house soju cocktail brand — a complete product identity nested inside the larger system. The bottle label incorporates Korean Minhwa folk painting: symbolic animals, botanical forms, hand-rendered pattern. Vibrant, flattened, made by and for ordinary people. Tigers, magpies, fish, flowers — each form carries meaning. Each label in the series carries its own Minhwa illustration while remaining coherent as a family. The system is locked for consistency across the full product line.</p>
+    <div class="placeholder-grid two reveal" style="gap: 2px; margin-bottom: 2px;">
+      <div class="placeholder-light tall">
+        <span class="ph-label-light">SURI Bottle Label — Front</span>
+        <span class="ph-desc-light">Primary label with Minhwa illustration — locked system</span>
+      </div>
+      <div class="placeholder-light tall">
+        <span class="ph-label-light">SURI Full Label Line</span>
+        <span class="ph-desc-light">All SKUs — illustration series</span>
+      </div>
+    </div>
+    <div class="placeholder-grid three reveal" style="gap: 2px;">
+      <div class="placeholder-light short">
+        <span class="ph-label-light">Minhwa Illustration Detail</span>
+        <span class="ph-desc-light">Source artwork — closeup of motif</span>
+      </div>
+      <div class="placeholder-light short">
+        <span class="ph-label-light">Bottle Mockup — Full Product</span>
+        <span class="ph-desc-light">Label on bottle in context</span>
+      </div>
+      <div class="placeholder-light short">
+        <span class="ph-label-light">SURI Sub-brand Logo</span>
+        <span class="ph-desc-light">Wordmark — primary and reversed</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENVIRONMENTAL — dark -->
+<section class="visual-dark" data-theme="dark">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <p class="section-label reveal">06 — Brand in Context</p>
+    <p class="section-label-title reveal">The identity<br>in the <em>space.</em></p>
+    <div class="placeholder-grid two reveal" style="margin-bottom: 2px;">
+      <div class="placeholder tall">
+        <span class="ph-label">Menu System</span>
+        <span class="ph-desc">Food and cocktail menu — branded</span>
+      </div>
+      <div class="placeholder tall">
+        <span class="ph-label">Environmental Signage</span>
+        <span class="ph-desc">Storefront / interior application</span>
+      </div>
+    </div>
+    <div class="placeholder-grid three reveal">
+      <div class="placeholder short">
+        <span class="ph-label">Glassware / Tableware</span>
+        <span class="ph-desc">Brand on service ware — ceramic, copper</span>
+      </div>
+      <div class="placeholder short">
+        <span class="ph-label">Coaster / Napkin</span>
+        <span class="ph-desc">Pattern and mark on table surface</span>
+      </div>
+      <div class="placeholder short">
+        <span class="ph-label">Digital — Social</span>
+        <span class="ph-desc">Brand expression across platforms</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAMPAIGN — light -->
+<section class="overview" data-theme="light">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <p class="section-label reveal">07 — Instagram and Email Campaign</p>
+    <h2 style="font-family:'DM Serif Display',Georgia,serif; font-size:clamp(28px,3.5vw,48px); font-weight:400; line-height:1.1; color:var(--ink); margin-bottom:32px;" class="reveal">Korean roots.<br><em style="font-style:italic; color:#B4602B;">New York soul.</em></h2>
+    <p class="reveal" style="font-size:18px; font-weight:300; line-height:1.75; color:#4a4642; max-width:680px; margin-bottom:64px;">The campaign runs across Instagram Stories and posts paired with a structured email strategy. Instagram builds desire through mood-driven visuals — warm lighting, intimate food and drink imagery, the ong-gi ceramic mark — before a guest ever steps inside. Email provides the structure: hours, location, brand story. Together they move interest into action. Instagram captures spontaneous nightlife decision-making. Email nurtures the more invested audience who returns and brings others. The campaign establishes ANJU as both a destination and a neighborhood staple from day one.</p>
+
+    <!-- three phone mockup placeholders representing the three executions -->
+    <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; margin-bottom: 2px;" class="reveal">
+      <div class="placeholder-light tall" style="min-height:480px;">
+        <span class="ph-label-light">Execution 01 — Venue Story</span>
+        <span class="ph-desc-light">"Korean roots. New York soul." — Brooklyn, NY location tag — vertical Story format — hanok interior photography</span>
+      </div>
+      <div class="placeholder-light tall" style="min-height:480px;">
+        <span class="ph-label-light">Execution 02 — Grand Opening</span>
+        <span class="ph-desc-light">"We are OPEN" — hours Thur–Sun 6pm–2am — brand descriptor — ong-gi mark — anjubar.com</span>
+      </div>
+      <div class="placeholder-light tall" style="min-height:480px;">
+        <span class="ph-label-light">Execution 03 — Happy Hour</span>
+        <span class="ph-desc-light">Typographic-led story — stacked HAPPY HOUR in Burnt Ochre and white — shared hands and ceramic bowls photography</span>
+      </div>
+    </div>
+
+    <!-- campaign strategy breakdown -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border); border:1px solid var(--border); margin-top:2px;" class="reveal">
+      <div style="background:var(--page-bg); padding:36px;">
+        <p style="font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:0.14em; text-transform:uppercase; color:var(--mid); margin-bottom:14px;">Instagram — Immediate Impact</p>
+        <p style="font-size:16px; font-weight:300; line-height:1.75; color:#4a4642;">Vertical scroll-friendly layouts optimized for discovery, shares, and saves. Warm lighting, intimate imagery, culturally rooted design communicate ANJU's atmosphere before the first visit. Visual motifs repeat to strengthen brand recall across the feed.</p>
+      </div>
+      <div style="background:var(--page-bg); padding:36px;">
+        <p style="font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:0.14em; text-transform:uppercase; color:var(--mid); margin-bottom:14px;">Email — Sustained Relationship</p>
+        <p style="font-size:16px; font-weight:300; line-height:1.75; color:#4a4642;">Structured information: hours, location, brand story. The email channel nurtures a more invested audience — guests who visit, return, and bring others. Where Instagram creates desire, email converts it into a lasting relationship with the space.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFRAME -->
+<section class="reframe" data-theme="dark">
+  <div class="reframe-inner reveal">
+    <p class="reframe-eyebrow">08 — The Reframe</p>
+    <p class="reframe-quote">Not a Korean restaurant<br>for New Yorkers.<br><em>A Korean bar that happens<br>to be in New York.</em></p>
+    <p class="reframe-body">The distinction shapes everything from the menu structure to the hour the space gets interesting. Anju is designed around the drinking ritual first. The food is inseparable from it. The brand communicates that hierarchy before anyone opens a menu.</p>
+  </div>
+</section>
+
+<!-- DELIVERABLES -->
+<section class="deliverables" data-theme="light">
+  <div class="deliverables-inner">
+    <p class="section-label reveal">09 — Deliverables</p>
+    <h2 class="deliverables-title reveal">What was<br><em>produced.</em></h2>
+    <div class="deliverable-list reveal">
+      <div class="deliverable-item">
+        <span class="d-num">01</span>
+        <span class="d-title">Brand Strategy & Cultural Research</span>
+        <span class="d-desc">Problem and solution framing, anju culture documentation, hanok design research, NYC market gap analysis</span>
+      </div>
+      <div class="deliverable-item">
+        <span class="d-num">02</span>
+        <span class="d-title">Brand Color System</span>
+        <span class="d-desc">Five-color palette sourced from Anju's material world: Burnt Ochre, Warm Charcoal, Jade Bottle Green, Toasted Sesame Beige, Copper Accent</span>
+      </div>
+      <div class="deliverable-item">
+        <span class="d-num">03</span>
+        <span class="d-title">Primary Identity System</span>
+        <span class="d-desc">Hanok-inspired beam crest, Hangul wordmark (안주), English logotype, icon mark, typography system</span>
+      </div>
+      <div class="deliverable-item">
+        <span class="d-num">04</span>
+        <span class="d-title">Minhwa Pattern and Illustration System</span>
+        <span class="d-desc">Minhwa-derived decorative elements — abstracted folk painting motifs for use across brand touchpoints</span>
+      </div>
+      <div class="deliverable-item">
+        <span class="d-num">05</span>
+        <span class="d-title">SURI Soju Brand and Packaging</span>
+        <span class="d-desc">Sub-brand logo, bottle label design (full line, locked), Minhwa illustration integration per SKU</span>
+      </div>
+      <div class="deliverable-item">
+        <span class="d-num">06</span>
+        <span class="d-title">Menu and Collateral System</span>
+        <span class="d-desc">Food and cocktail menus, coasters, service ware application</span>
+      </div>
+      <div class="deliverable-item">
+        <span class="d-num">07</span>
+        <span class="d-title">Instagram and Email Campaign</span>
+        <span class="d-desc">Three Instagram Story executions (venue launch, grand opening, happy hour), campaign rationale, email strategy — platform logic built around the dual function of desire and conversion</span>
+      </div>
+      <div class="deliverable-item">
+        <span class="d-num">08</span>
+        <span class="d-title">Environmental Brand Direction</span>
+        <span class="d-desc">Signage, interior application, surface and service ware guidelines</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFLECTION -->
+<section class="reflection" data-theme="dark">
+  <div class="reflection-inner">
+    <div class="reflection-left reveal">
+      <h2>Design as<br><em>translation.</em></h2>
+      <p>The central challenge across every ANJU deliverable was the same: carry a cultural reference without explaining it. The tagline "Korean roots. New York soul." does this in six words. It names both identities without subordinating either. It does not say "Korean-inspired" or "Asian fusion." It says roots and soul — two words that carry weight inside the culture without requiring translation outside it.</p>
+      <p>The ong-gi jar mark — the ceramic vessel that appears as the brand's icon — came from the same logic. A Korean ceramic form abstracted into a circle that frames the J in the vertical lettermark. Functional and symbolic at once. The Minhwa research applied to SURI followed the same discipline: creatures and botanical forms studied closely before any label was drawn, so the illustration carries real tradition rather than borrowed aesthetics.</p>
+    </div>
+    <div class="reflection-right reveal">
+      <div class="tag-cloud">
+        <span class="tag">F&B Branding</span>
+        <span class="tag">Korean Design</span>
+        <span class="tag">Minhwa</span>
+        <span class="tag">Packaging Design</span>
+        <span class="tag">Logo Design</span>
+        <span class="tag">Sub-brand Architecture</span>
+        <span class="tag">Instagram Campaign</span>
+        <span class="tag">Email Strategy</span>
+        <span class="tag">Menu System</span>
+        <span class="tag">Cultural Research</span>
+        <span class="tag">Brooklyn Hospitality</span>
+        <span class="tag">SURI Soju</span>
+        <span class="tag">Ong-gi Ceramic</span>
+        <span class="tag">Hanok Architecture</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-credit">Bastien Design · Anju + SURI · Concept 2025</span>
+  <a href="#" class="footer-next">Next Project →</a>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => { cursor.style.left = e.clientX+'px'; cursor.style.top = e.clientY+'px'; });
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+  });
+  const nav = document.getElementById('mainNav');
+  const sections = document.querySelectorAll('[data-theme]');
+  function updateNav() {
+    const scrollY = window.scrollY;
+    let current = 'dark';
+    sections.forEach(s => { if (scrollY >= s.offsetTop - 80) current = s.dataset.theme; });
+    nav.className = 'on-' + current;
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

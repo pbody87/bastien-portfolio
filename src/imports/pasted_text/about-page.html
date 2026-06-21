@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Bastien Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0e0c;
+    --cream: #f5f1eb;
+    --warm-white: #faf8f5;
+    --accent: #7a2318;
+    --accent-mid: #8c6535;
+    --gold: #d4a853;
+    --mid: #6b6560;
+    --border: rgba(15,14,12,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Crimson Pro', Georgia, serif; background: var(--cream); color: var(--ink); cursor: none; overflow-x: hidden; }
+
+  #cursor { width: 10px; height: 10px; background: var(--ink); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: transform 0.15s, background 0.2s; }
+  #cursor.hover { transform: translate(-50%,-50%) scale(3.5); background: var(--accent); }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 22px 48px; display: flex; align-items: center; justify-content: space-between; transition: background 0.4s; }
+  nav.on-light { background: rgba(245,241,235,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  nav.on-dark  { background: rgba(15,14,12,0.88); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .nav-logo { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; }
+  nav.on-light .nav-logo { color: var(--ink); }
+  nav.on-dark  .nav-logo { color: var(--cream); }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-link { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.2s; }
+  nav.on-light .nav-link { color: var(--mid); }
+  nav.on-dark  .nav-link { color: rgba(245,241,235,0.55); }
+  .nav-link.active { border-color: currentColor; }
+  .nav-link:hover { border-color: currentColor; }
+
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* HERO */
+  .hero { background: var(--warm-white); min-height: 100vh; display: grid; grid-template-rows: 1fr auto; padding: 0 48px 64px; }
+  .hero-content { display: flex; flex-direction: column; justify-content: flex-end; padding-top: 160px; max-width: 900px; }
+  .hero-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mid); margin-bottom: 32px; }
+  .hero-title { font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(52px, 8vw, 108px); font-weight: 400; line-height: 0.95; color: var(--ink); }
+  .hero-title em { font-style: italic; color: var(--accent); display: block; }
+  .hero-sub { font-size: 20px; font-weight: 300; line-height: 1.65; color: #4a4642; max-width: 600px; margin-top: 32px; }
+  .hero-meta { display: flex; gap: 48px; border-top: 1px solid var(--border); padding-top: 32px; margin-top: 64px; }
+  .meta-item { display: flex; flex-direction: column; gap: 6px; }
+  .meta-key { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mid); }
+  .meta-val { font-size: 13px; font-weight: 300; color: var(--ink); }
+
+  /* IMAGE PLACEHOLDER */
+  .img-placeholder { background: rgba(15,14,12,0.05); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; }
+  .img-placeholder span { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); }
+
+  /* BIO */
+  .bio { background: var(--cream); padding: 120px 48px; }
+  .bio-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .section-label { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mid); margin-bottom: 40px; }
+  .bio-left h2 { font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(34px, 4vw, 52px); font-weight: 400; line-height: 1.1; color: var(--ink); margin-bottom: 28px; }
+  .bio-left h2 em { font-style: italic; color: var(--accent); }
+  .body-text { font-size: 18px; font-weight: 300; line-height: 1.75; color: #3a3632; }
+  .body-text + .body-text { margin-top: 20px; }
+  .bio-right { padding-top: 64px; }
+  .bio-photo { width: 100%; aspect-ratio: 3 / 4; }
+  .bio-photo .img-placeholder { width: 100%; height: 100%; }
+
+  /* TENSION STATEMENT */
+  .tension { background: var(--ink); padding: 80px 48px; }
+  .tension-inner { max-width: 800px; margin: 0 auto; text-align: center; }
+  .tension-label { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(245,241,235,0.3); margin-bottom: 32px; }
+  .tension-line { font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(24px, 3.5vw, 42px); font-weight: 400; line-height: 1.2; color: var(--cream); font-style: italic; }
+
+  /* BACKGROUND */
+  .background { background: var(--warm-white); padding: 120px 48px; }
+  .background-inner { max-width: 1100px; margin: 0 auto; }
+  .background-title { font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(34px, 4vw, 52px); font-weight: 400; line-height: 1.1; color: var(--ink); margin-bottom: 64px; max-width: 700px; }
+  .background-title em { font-style: italic; color: var(--accent); }
+  .timeline { display: flex; flex-direction: column; border-top: 1px solid var(--border); }
+  .timeline-item { display: grid; grid-template-columns: 140px 1fr 1fr; gap: 32px; padding: 28px 0; border-bottom: 1px solid var(--border); align-items: start; }
+  .t-year { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: var(--mid); padding-top: 3px; }
+  .t-title { font-size: 17px; font-weight: 400; color: var(--ink); line-height: 1.4; margin-bottom: 4px; }
+  .t-title em { font-style: italic; }
+  .t-sub { font-size: 13px; font-weight: 300; color: var(--mid); }
+  .t-desc { font-size: 15px; font-weight: 300; color: var(--mid); line-height: 1.6; }
+
+  /* DARK PHILOSOPHY */
+  .philosophy { background: var(--ink); padding: 120px 48px; }
+  .philosophy-inner { max-width: 1100px; margin: 0 auto; }
+  .philosophy .section-label { color: rgba(245,241,235,0.35); }
+  .philosophy-title { font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(34px, 4vw, 52px); font-weight: 400; line-height: 1.1; color: var(--cream); margin-bottom: 64px; max-width: 700px; }
+  .philosophy-title em { font-style: italic; color: var(--gold); }
+  .philosophy-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.06); }
+  .philosophy-cell { background: var(--ink); padding: 48px 36px; }
+  .ph-num { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 24px; }
+  .ph-title { font-family: 'DM Serif Display', Georgia, serif; font-size: 24px; font-weight: 400; color: var(--cream); margin-bottom: 16px; line-height: 1.15; }
+  .ph-title em { font-style: italic; }
+  .ph-body { font-size: 15px; font-weight: 300; line-height: 1.75; color: rgba(245,241,235,0.55); }
+
+  /* GEOGRAPHY */
+  .geography { background: var(--cream); padding: 120px 48px; }
+  .geography-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .geo-left h2 { font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(28px, 3.5vw, 46px); font-weight: 400; line-height: 1.15; color: var(--ink); margin-bottom: 24px; }
+  .geo-left h2 em { font-style: italic; color: var(--accent); }
+  .geo-left p { font-size: 18px; font-weight: 300; line-height: 1.75; color: #3a3632; }
+  .geo-left p + p { margin-top: 20px; }
+  .geo-right { padding-top: 16px; }
+  .geo-row { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+  .geo-key { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); padding-top: 2px; }
+  .geo-val { font-size: 15px; font-weight: 300; color: var(--ink); line-height: 1.5; }
+
+  /* STATS */
+  .stats-section { background: var(--ink); padding: 80px 48px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; max-width: 1100px; margin: 0 auto; background: rgba(245,241,235,0.08); border: 1px solid rgba(245,241,235,0.08); }
+  .stat-cell { background: var(--ink); padding: 40px 32px; }
+  .stat-big { font-family: 'DM Serif Display', Georgia, serif; font-size: 52px; font-weight: 400; color: var(--gold); line-height: 1; margin-bottom: 12px; }
+  .stat-body { font-size: 14px; font-weight: 300; line-height: 1.6; color: rgba(245,241,235,0.45); }
+
+  /* CURRENTLY */
+  .currently { background: var(--warm-white); padding: 120px 48px; border-top: 1px solid var(--border); }
+  .currently-inner { max-width: 1100px; margin: 0 auto; }
+  .currently-title { font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(34px, 4vw, 52px); font-weight: 400; line-height: 1.1; color: var(--ink); margin-bottom: 64px; }
+  .currently-title em { font-style: italic; color: var(--accent); }
+  .current-list { display: flex; flex-direction: column; border-top: 1px solid var(--border); }
+  .current-item { display: grid; grid-template-columns: 60px 1fr 1fr; gap: 32px; padding: 28px 0; border-bottom: 1px solid var(--border); align-items: start; }
+  .ci-num { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: var(--mid); padding-top: 3px; }
+  .ci-title { font-size: 17px; font-weight: 400; color: var(--ink); line-height: 1.4; }
+  .ci-title em { font-style: italic; }
+  .ci-desc { font-size: 15px; font-weight: 300; color: var(--mid); line-height: 1.6; }
+
+  /* CLOSING STATEMENT */
+  .closing { background: var(--accent); padding: 120px 48px; }
+  .closing-inner { max-width: 800px; margin: 0 auto; text-align: center; }
+  .closing-label { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(245,241,235,0.4); margin-bottom: 48px; }
+  .closing-line { font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(28px, 4vw, 52px); font-weight: 400; line-height: 1.1; color: var(--cream); margin-bottom: 20px; }
+  .closing-line em { font-style: italic; }
+  .closing-sub { font-size: 18px; font-weight: 300; line-height: 1.7; color: rgba(245,241,235,0.65); max-width: 560px; margin: 0 auto 48px; }
+  .closing-cta { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cream); text-decoration: none; border-bottom: 1px solid rgba(245,241,235,0.4); padding-bottom: 4px; transition: border-color 0.2s; }
+  .closing-cta:hover { border-color: var(--cream); }
+
+  /* TAG CLOUD */
+  .tag-cloud-section { background: var(--warm-white); padding: 120px 48px; border-top: 1px solid var(--border); }
+  .tag-cloud-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .tag-cloud-left h2 { font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(28px, 3vw, 40px); font-weight: 400; line-height: 1.15; color: var(--ink); margin-bottom: 24px; }
+  .tag-cloud-left h2 em { font-style: italic; color: var(--accent); }
+  .tag-cloud-left p { font-size: 17px; font-weight: 300; line-height: 1.75; color: #4a4642; }
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 8px; }
+  .tag { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); border: 1px solid var(--border); padding: 8px 14px; }
+
+  footer { background: var(--ink); border-top: 1px solid rgba(255,255,255,0.08); padding: 40px 48px; display: flex; align-items: center; justify-content: space-between; }
+  .footer-credit { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(245,241,235,0.3); }
+  .footer-nav { display: flex; gap: 32px; }
+  .footer-link { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(245,241,235,0.4); text-decoration: none; border-bottom: 1px solid transparent; transition: color 0.2s, border-color 0.2s; }
+  .footer-link:hover { color: var(--cream); border-color: var(--cream); }
+
+  @media (max-width: 768px) {
+    nav { padding: 18px 24px; }
+    .nav-links { gap: 16px; }
+    .hero { padding: 0 24px 48px; }
+    .hero-meta { flex-wrap: wrap; gap: 24px; }
+    .bio, .background, .philosophy, .geography, .currently, .tag-cloud-section { padding: 80px 24px; }
+    .tension, .closing { padding: 64px 24px; }
+    .bio-inner, .geography-inner, .tag-cloud-inner { grid-template-columns: 1fr; gap: 48px; }
+    .philosophy-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .timeline-item { grid-template-columns: 80px 1fr; }
+    .t-desc { display: none; }
+    .current-item { grid-template-columns: 40px 1fr; }
+    .ci-desc { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+
+<nav id="mainNav" class="on-light">
+  <a class="nav-logo" href="index.html">Bastien Design</a>
+  <div class="nav-links">
+    <a class="nav-link" href="index.html">Work</a>
+    <a class="nav-link active" href="about.html">About</a>
+    <a class="nav-link" href="#">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" data-theme="light">
+  <div class="hero-content">
+    <p class="hero-label reveal">About — Patricia Germain</p>
+    <h1 class="hero-title reveal">Graphic<br>designer.<br><em>Brand strategist.</em></h1>
+    <p class="hero-sub reveal">A graphic designer and brand strategist who turns cultural insight into identity. Based in Brooklyn. Built in the world.</p>
+    <div class="hero-meta reveal">
+      <div class="meta-item">
+        <span class="meta-key">Studio</span>
+        <span class="meta-val">Bastien Design</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-key">Based</span>
+        <span class="meta-val">Brooklyn, New York</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-key">Background</span>
+        <span class="meta-val">Caribbean · Brooklyn · The World</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-key">Currently</span>
+        <span class="meta-val">BFA Communication Design</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BIO -->
+<section class="bio" data-theme="light">
+  <div class="bio-inner">
+    <div class="bio-left reveal">
+      <p class="section-label">01 — Who I Am</p>
+      <h2>Design shaped by<br><em>everywhere.</em></h2>
+      <p class="body-text">I am a graphic designer and brand strategist pursuing a BFA in communication design. My practice — Bastien Design — is built on the belief that the most powerful brands are culturally specific. Not broad. Not safe. Rooted in a place, a history, a community.</p>
+      <p class="body-text">I spent 17 years in specialty coffee and hospitality consulting across New York, Dubai, Abu Dhabi, and Saudi Arabia. I have visited over 70 countries, many of them multiple times. That depth of experience is the lens through which I read every brief. What does this place carry? What has been said about it that is not true? What is the design language it actually speaks?</p>
+      <p class="body-text">I am from Brooklyn, with Caribbean roots. I build brands for spaces and communities that the dominant design vocabulary was not built to serve.</p>
+      <p class="body-text">That's what I bring to every brand, every brief, every room.</p>
+    </div>
+    <div class="bio-right reveal">
+      <div class="bio-photo">
+        <div class="img-placeholder">
+          <span>Portrait photograph</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TENSION STATEMENT -->
+<section class="tension" data-theme="dark">
+  <div class="tension-inner reveal">
+    <p class="tension-label">The Premise</p>
+    <p class="tension-line">"The most powerful brands are culturally specific. Not broad. Not safe. Specific."</p>
+  </div>
+</section>
+
+<!-- BACKGROUND / TIMELINE -->
+<section class="background" data-theme="light">
+  <div class="background-inner">
+    <p class="section-label reveal">02 — Background</p>
+    <h2 class="background-title reveal">Experience built<br>across <em>borders.</em></h2>
+    <div class="timeline reveal">
+      <div class="timeline-item">
+        <span class="t-year">Now</span>
+        <div>
+          <p class="t-title">Bastien <em>Design</em></p>
+          <p class="t-sub">Founder — Brooklyn, NY</p>
+        </div>
+        <p class="t-desc">Brand strategy and design practice focused on hospitality branding, cultural identity, and content design. Current clients and projects span the US, Caribbean, and East Asia.</p>
+      </div>
+      <div class="timeline-item">
+        <span class="t-year">Now</span>
+        <div>
+          <p class="t-title">BFA Communication <em>Design</em></p>
+          <p class="t-sub">Graphic Design, Marketing & Branding</p>
+        </div>
+        <p class="t-desc">Pursuing a Bachelor of Fine Arts with a focus on graphic design, marketing, and branding. Work at the intersection of design history, cultural storytelling, and strategic identity.</p>
+      </div>
+      <div class="timeline-item">
+        <span class="t-year">17+ yrs</span>
+        <div>
+          <p class="t-title">Specialty Coffee &amp; <em>Hospitality</em></p>
+          <p class="t-sub">Consulting & Operations</p>
+        </div>
+        <p class="t-desc">Spent 17 years in specialty coffee consulting and operations — building, opening, and positioning high-end hospitality spaces across New York City, Dubai, Abu Dhabi, and Saudi Arabia.</p>
+      </div>
+      <div class="timeline-item">
+        <span class="t-year">70+</span>
+        <div>
+          <p class="t-title">Countries <em>Visited</em></p>
+          <p class="t-sub">Brooklyn-born · Caribbean roots</p>
+        </div>
+        <p class="t-desc">Traveled to over 70 countries, many of them multiple times. Travel as a design education — the surface of a city, its typography, its materials, its patterns, what it chooses to preserve and what it lets go.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy" data-theme="dark">
+  <div class="philosophy-inner">
+    <p class="section-label reveal">03 — How I Work</p>
+    <h2 class="philosophy-title reveal">Three things<br>I believe about <em>design.</em></h2>
+    <div class="philosophy-grid reveal">
+      <div class="philosophy-cell">
+        <p class="ph-num">01 — Specificity</p>
+        <h3 class="ph-title">The particular is<br><em>more powerful</em><br>than the universal.</h3>
+        <p class="ph-body">A brand that could belong to anyone belongs to no one. The most memorable work is rooted in something deeply specific — a place, a people, a material, a history. Specificity is not a limitation. It is the source of credibility.</p>
+      </div>
+      <div class="philosophy-cell">
+        <p class="ph-num">02 — Tension</p>
+        <h3 class="ph-title">The gap is<br><em>the brief.</em></h3>
+        <p class="ph-body">The most interesting design work lives between what something is and what the dominant narrative says it is. That gap is not a problem to resolve. It is the brief. Every project begins by identifying it clearly.</p>
+      </div>
+      <div class="philosophy-cell">
+        <p class="ph-num">03 — Recognition</p>
+        <h3 class="ph-title">The goal is not<br><em>persuasion.</em></h3>
+        <p class="ph-body">The goal is never to convince someone of something they don't already know. The goal is to give them language for something they feel but cannot articulate. The best brand work does not announce. It confirms.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GEOGRAPHY -->
+<section class="geography" data-theme="light">
+  <div class="geography-inner">
+    <div class="geo-left reveal">
+      <h2>The world as<br>a design <em>education.</em></h2>
+      <p>Travel is not research. It is experience. I have been to over 70 countries, many of them more than once, which means I have seen how a place changes — how the tourist layer differs from the lived layer, how a city looks different the third visit than the first.</p>
+      <p>That kind of depth informs every brand decision. It is one thing to read about a culture. It is another to have stood in it, eaten in it, watched how it moves.</p>
+    </div>
+    <div class="geo-right reveal">
+      <div class="geo-row">
+        <span class="geo-key">Home</span>
+        <span class="geo-val">Brooklyn, New York · Caribbean roots</span>
+      </div>
+      <div class="geo-row">
+        <span class="geo-key">Markets</span>
+        <span class="geo-val">New York · Dubai · Abu Dhabi · Saudi Arabia</span>
+      </div>
+      <div class="geo-row">
+        <span class="geo-key">Regions</span>
+        <span class="geo-val">Caribbean · West Africa · East Asia · Middle East · Europe</span>
+      </div>
+      <div class="geo-row">
+        <span class="geo-key">Languages</span>
+        <span class="geo-val">English · French · Korean (in progress)</span>
+      </div>
+      <div class="geo-row">
+        <span class="geo-key">Countries</span>
+        <span class="geo-val">70+ visited · many multiple times</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section" data-theme="dark">
+  <div class="stats-grid reveal">
+    <div class="stat-cell">
+      <p class="stat-big">17+</p>
+      <p class="stat-body">Years in specialty coffee and hospitality consulting.</p>
+    </div>
+    <div class="stat-cell">
+      <p class="stat-big">70+</p>
+      <p class="stat-body">Countries visited. Many more than once.</p>
+    </div>
+    <div class="stat-cell">
+      <p class="stat-big">4</p>
+      <p class="stat-body">Markets where hospitality spaces were opened and operated.</p>
+    </div>
+    <div class="stat-cell">
+      <p class="stat-big">BFA</p>
+      <p class="stat-body">Communication design — currently in progress.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CURRENTLY -->
+<section class="currently" data-theme="light">
+  <div class="currently-inner">
+    <p class="section-label reveal">04 — Currently</p>
+    <h2 class="currently-title reveal">Active work &amp;<br><em>ongoing projects.</em></h2>
+    <div class="current-list reveal">
+      <div class="current-item">
+        <span class="ci-num">01</span>
+        <div>
+          <p class="ci-title">Bastien Design <em>Haus</em></p>
+          <p class="ci-sub" style="font-size:13px; font-weight:300; color:var(--mid);">Studio identity · Brand development</p>
+        </div>
+        <p class="ci-desc">Building the studio identity — terracotta, sage, sand, oyster, truffle, and copper. Organic textures, minimal architecture influences. The visual world the practice lives in.</p>
+      </div>
+      <div class="current-item">
+        <span class="ci-num">02</span>
+        <div>
+          <p class="ci-title">The Cultural <em>Brief</em></p>
+          <p class="ci-sub" style="font-size:13px; font-weight:300; color:var(--mid);">TikTok · YouTube · Substack</p>
+        </div>
+        <p class="ci-desc">Design and travel channel built on the premise that every city is a brief a designer reads. Next episode visits a silversmith in Seoul.</p>
+      </div>
+      <div class="current-item">
+        <span class="ci-num">03</span>
+        <div>
+          <p class="ci-title">Korean Language <em>Study</em></p>
+          <p class="ci-sub" style="font-size:13px; font-weight:300; color:var(--mid);">Active study · 10 grammar rules weekly</p>
+        </div>
+        <p class="ci-desc">Structured language learning in support of ongoing Korean design research — Anju, SURI, The Cultural Brief Seoul episodes, and the typography of old shop fronts.</p>
+      </div>
+      <div class="current-item">
+        <span class="ci-num">04</span>
+        <div>
+          <p class="ci-title">Active Client <em>Projects</em></p>
+          <p class="ci-sub" style="font-size:13px; font-weight:300; color:var(--mid);">Anju · SURI · Raa Sabr · Hydrox</p>
+        </div>
+        <p class="ci-desc">Korean bar and lounge identity, soju cocktail packaging, Somali-Ethiopian coffee brand, and a year-long Gen Z marketing campaign for Hydrox.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING STATEMENT -->
+<section class="closing" data-theme="dark">
+  <div class="closing-inner reveal">
+    <p class="closing-label">Bastien Design</p>
+    <h2 class="closing-line">Every brand.<br>Every brief.<br><em>Every room.</em></h2>
+    <p class="closing-sub">Hospitality branding, cultural identity, and campaign strategy for brands that carry stories the dominant vocabulary was not built to tell.</p>
+    <a class="closing-cta" href="index.html">View the work →</a>
+  </div>
+</section>
+
+<!-- SKILLS / TAG CLOUD -->
+<section class="tag-cloud-section" data-theme="light">
+  <div class="tag-cloud-inner">
+    <div class="tag-cloud-left reveal">
+      <h2>Disciplines &amp;<br><em>capabilities.</em></h2>
+      <p>The work spans strategy, identity, campaign, and content — held together by a consistent method: read the place, name the tension, build the reframe.</p>
+    </div>
+    <div class="tag-cloud reveal">
+      <span class="tag">Brand Identity</span>
+      <span class="tag">Brand Strategy</span>
+      <span class="tag">Visual Identity Systems</span>
+      <span class="tag">Hospitality Branding</span>
+      <span class="tag">Campaign Strategy</span>
+      <span class="tag">Naming Architecture</span>
+      <span class="tag">OOH Design</span>
+      <span class="tag">Packaging Design</span>
+      <span class="tag">Typography</span>
+      <span class="tag">Color Strategy</span>
+      <span class="tag">Cultural Identity</span>
+      <span class="tag">Content Strategy</span>
+      <span class="tag">Art Direction</span>
+      <span class="tag">Copywriting</span>
+      <span class="tag">Brand Manifestos</span>
+      <span class="tag">Specialty Coffee</span>
+      <span class="tag">Environmental Design</span>
+      <span class="tag">Diaspora Audiences</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-credit">© 2026 Bastien Design · Brooklyn, NY</span>
+  <nav class="footer-nav">
+    <a href="index.html" class="footer-link">Work</a>
+    <a href="about.html" class="footer-link">About</a>
+    <a href="#" class="footer-link">Contact</a>
+  </nav>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => { cursor.style.left = e.clientX+'px'; cursor.style.top = e.clientY+'px'; });
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+  });
+  const nav = document.getElementById('mainNav');
+  const sections = document.querySelectorAll('[data-theme]');
+  function updateNav() {
+    const scrollY = window.scrollY;
+    let current = 'light';
+    sections.forEach(s => { if (scrollY >= s.offsetTop - 80) current = s.dataset.theme; });
+    nav.className = 'on-' + current;
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

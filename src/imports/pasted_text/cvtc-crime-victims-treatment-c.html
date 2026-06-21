@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CVTC — Crime Victims Treatment Center · Bastien Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=Söhne:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --cream: #F2EDE4;
+    --ink: #1C1915;
+    --ink-60: rgba(28,25,21,0.6);
+    --ink-30: rgba(28,25,21,0.3);
+    --ink-10: rgba(28,25,21,0.08);
+    --warm-mid: #8C7B6B;
+    --accent: #2D4A3E;
+    --accent-light: #4A7362;
+
+    /* CVTC Brand palette — shown in system section */
+    --cvtc-stone: #C8BFB0;
+    --cvtc-slate: #3A4A52;
+    --cvtc-sage: #7A9E8E;
+    --cvtc-warm: #E8DDD0;
+    --cvtc-near-black: #1E2B2F;
+    --cvtc-mist: #D4E0DC;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.6;
+    cursor: none;
+    overflow-x: hidden;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: var(--ink);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.2s ease, height 0.2s ease, background 0.2s ease;
+    mix-blend-mode: multiply;
+  }
+  .cursor.hover {
+    width: 36px;
+    height: 36px;
+    background: var(--accent);
+    opacity: 0.3;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 24px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    mix-blend-mode: multiply;
+  }
+
+  .nav-logo {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .nav-back {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--ink-60);
+    text-decoration: none;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+  }
+  .nav-back:hover { color: var(--ink); }
+  .nav-back::before {
+    content: '←';
+    font-size: 13px;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    padding: 140px 48px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    align-items: end;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse 60% 80% at 70% 30%, rgba(42,74,62,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding-bottom: 8px;
+  }
+
+  .project-index {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    color: var(--ink-60);
+    text-transform: uppercase;
+  }
+
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(52px, 6vw, 88px);
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    font-weight: 400;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border: 1px solid var(--ink-30);
+    border-radius: 100px;
+    color: var(--ink-60);
+  }
+
+  .hero-right {
+    padding-left: 80px;
+    padding-bottom: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    justify-content: flex-end;
+  }
+
+  .hero-descriptor {
+    font-family: 'Crimson Pro', serif;
+    font-size: 22px;
+    font-weight: 300;
+    line-height: 1.55;
+    color: var(--ink);
+    max-width: 480px;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    border-top: 1px solid var(--ink-10);
+    padding-top: 32px;
+  }
+
+  .stat-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    color: var(--ink-60);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .stat-value {
+    font-family: 'Crimson Pro', serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 48px;
+    left: 48px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--ink-30);
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .scroll-hint::after {
+    content: '';
+    width: 48px;
+    height: 1px;
+    background: var(--ink-30);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollLine {
+    0%, 100% { transform: scaleX(1); opacity: 0.5; }
+    50% { transform: scaleX(0.4); opacity: 1; }
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: var(--ink-10);
+    margin: 0 48px;
+    width: calc(100% - 96px);
+  }
+
+  /* ─── SECTION BASE ─── */
+  section {
+    padding: 100px 48px;
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    color: var(--ink-60);
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .section-label::before {
+    content: attr(data-num);
+    color: var(--ink-30);
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--ink-10);
+    max-width: 80px;
+  }
+
+  /* ─── PROBLEM SECTION ─── */
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .problem-heading {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 4vw, 56px);
+    line-height: 1.1;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .problem-heading em {
+    font-style: italic;
+    color: var(--warm-mid);
+  }
+
+  .body-text {
+    font-family: 'Crimson Pro', serif;
+    font-size: 19px;
+    font-weight: 300;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+
+  .body-text + .body-text {
+    margin-top: 24px;
+  }
+
+  .tension-list {
+    margin-top: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--ink-10);
+    border-radius: 2px;
+  }
+
+  .tension-item {
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 1px solid var(--ink-10);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+  }
+
+  .tension-item:last-child { border-bottom: none; }
+
+  .tension-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* ─── REFRAME — the centrepiece ─── */
+  .reframe {
+    padding: 120px 48px;
+    background: var(--ink);
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .reframe::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(74,115,98,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .reframe-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .reframe-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    color: rgba(242,237,228,0.4);
+    text-transform: uppercase;
+    margin-bottom: 56px;
+  }
+
+  .reframe-from {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 3.5vw, 44px);
+    line-height: 1.2;
+    font-weight: 400;
+    color: rgba(242,237,228,0.35);
+    font-style: italic;
+    text-decoration: line-through;
+    text-decoration-color: rgba(242,237,228,0.2);
+    margin-bottom: 32px;
+  }
+
+  .reframe-arrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 20px;
+    color: var(--accent-light);
+    margin-bottom: 32px;
+    display: block;
+  }
+
+  .reframe-to {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.1;
+    font-weight: 400;
+    color: var(--cream);
+    letter-spacing: -0.02em;
+  }
+
+  .reframe-to em {
+    font-style: italic;
+    color: var(--accent-light);
+  }
+
+  .reframe-caption {
+    font-family: 'Crimson Pro', serif;
+    font-size: 17px;
+    font-weight: 300;
+    color: rgba(242,237,228,0.55);
+    margin-top: 56px;
+    line-height: 1.6;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ─── DESIGN DIRECTION ─── */
+  .direction-grid {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .direction-principles {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .principle {
+    padding: 32px 0;
+    border-bottom: 1px solid var(--ink-10);
+  }
+
+  .principle:first-child { border-top: 1px solid var(--ink-10); }
+
+  .principle-word {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: -0.01em;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .principle-def {
+    font-family: 'Crimson Pro', serif;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--ink-60);
+  }
+
+  .direction-body {
+    padding-top: 4px;
+  }
+
+  .direction-body .body-text {
+    margin-bottom: 32px;
+  }
+
+  .decision-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 16px;
+  }
+
+  .decision-item {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .decision-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--ink-30);
+    padding-top: 4px;
+  }
+
+  .decision-text {
+    font-family: 'Crimson Pro', serif;
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  /* ─── BRAND SYSTEM ─── */
+  .system-section {
+    background: var(--cream);
+  }
+
+  .system-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 16px;
+  }
+
+  /* Color system */
+  .color-system {
+    background: white;
+    border-radius: 3px;
+    padding: 40px;
+    grid-column: 1 / -1;
+  }
+
+  .color-system-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--ink-30);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+  }
+
+  .swatch {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .swatch-block {
+    height: 80px;
+    border-radius: 2px;
+    position: relative;
+  }
+
+  .swatch-name {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    text-transform: uppercase;
+  }
+
+  .swatch-hex {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 300;
+    color: var(--ink-60);
+  }
+
+  .swatch-role {
+    font-family: 'Crimson Pro', serif;
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--ink-60);
+    font-style: italic;
+  }
+
+  /* Type system */
+  .type-system {
+    background: #F8F4EE;
+    border-radius: 3px;
+    padding: 40px;
+  }
+
+  .type-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--ink-30);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  .type-specimen {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .type-row {
+    border-bottom: 1px solid var(--ink-10);
+    padding-bottom: 24px;
+  }
+
+  .type-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .type-role {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    color: var(--ink-30);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .type-display {
+    font-family: 'DM Serif Display', serif;
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--cvtc-slate);
+    letter-spacing: -0.02em;
+  }
+
+  .type-body-specimen {
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--cvtc-slate);
+    font-family: 'Crimson Pro', serif;
+  }
+
+  .type-mono-specimen {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: rgba(58,74,82,0.6);
+    text-transform: uppercase;
+  }
+
+  .type-name {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--ink-60);
+    margin-top: 8px;
+  }
+
+  /* Mockup panel */
+  .mockup-panel {
+    background: var(--cvtc-near-black);
+    border-radius: 3px;
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mockup-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 50%, rgba(122,158,142,0.12) 0%, transparent 60%);
+  }
+
+  .mockup-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    padding: 28px 32px;
+    width: 100%;
+    max-width: 320px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .mockup-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    color: var(--cvtc-sage);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .mockup-heading {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--cvtc-warm);
+    line-height: 1.2;
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
+  }
+
+  .mockup-body {
+    font-family: 'Crimson Pro', serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(232,221,208,0.6);
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+
+  .mockup-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: var(--cvtc-slate);
+    border-radius: 2px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cvtc-mist);
+  }
+
+  /* ─── SYSTEM SECTION ─── */
+  .touchpoints {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--ink-10);
+    border: 1px solid var(--ink-10);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 16px;
+  }
+
+  .touchpoint {
+    background: var(--cream);
+    padding: 36px 28px;
+    transition: background 0.3s;
+  }
+
+  .touchpoint:hover {
+    background: #ECE7DE;
+  }
+
+  .touchpoint-icon {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 20px;
+    opacity: 0.5;
+  }
+
+  .touchpoint-title {
+    font-family: 'Crimson Pro', serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+
+  .touchpoint-desc {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--ink-60);
+    letter-spacing: 0.02em;
+  }
+
+  /* ─── OUTCOME ─── */
+  .outcome-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .pull-quote {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 1.25;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    border-left: 2px solid var(--accent);
+    padding-left: 32px;
+  }
+
+  /* ─── REFLECTION ─── */
+  .reflection {
+    background: #EAE4DA;
+    padding: 100px 48px;
+  }
+
+  .reflection-inner {
+    max-width: 800px;
+  }
+
+  .reflection-heading {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.1;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    margin-bottom: 40px;
+  }
+
+  .reflection-heading em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .reflection-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 40px;
+  }
+
+  .reflection-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 24px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--ink-10);
+    align-items: start;
+  }
+
+  .reflection-key {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--ink-60);
+    text-transform: uppercase;
+    padding-top: 4px;
+  }
+
+  .reflection-val {
+    font-family: 'Crimson Pro', serif;
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+
+  /* ─── FOOTER NAV ─── */
+  .footer-nav {
+    padding: 60px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--ink-10);
+  }
+
+  .footer-credit {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--ink-30);
+  }
+
+  .footer-next {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-60);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: color 0.2s;
+  }
+
+  .footer-next:hover { color: var(--ink); }
+  .footer-next::after { content: '→'; font-size: 14px; }
+
+  /* ─── ANIMATIONS ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    section, .reframe, .reflection { padding: 72px 24px; }
+    .hero { grid-template-columns: 1fr; padding: 120px 24px 72px; gap: 48px; }
+    .hero-right { padding-left: 0; }
+    .problem-grid, .direction-grid, .outcome-section { grid-template-columns: 1fr; gap: 48px; }
+    .touchpoints { grid-template-columns: 1fr 1fr; }
+    .swatches { grid-template-columns: repeat(3, 1fr); }
+    .reflection-item { grid-template-columns: 1fr; gap: 8px; }
+    .footer-nav { padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Bastien Design</a>
+  <a href="#" class="nav-back">All Projects</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-meta reveal">
+    <span class="project-index">Case Study · 2024</span>
+    <h1 class="hero-title">
+      Crime Victims<br>
+      Treatment<br>
+      <em>Center</em>
+    </h1>
+    <div class="hero-tags">
+      <span class="tag">Brand Identity</span>
+      <span class="tag">Visual System</span>
+      <span class="tag">Nonprofit</span>
+      <span class="tag">Trauma-Informed Design</span>
+    </div>
+  </div>
+
+  <div class="hero-right reveal reveal-delay-2">
+    <p class="hero-descriptor">
+      A complete visual identity redesign for a New York City organization providing trauma-informed care, advocacy, and support for survivors of violence. The brief wasn't about looking better — it was about feeling safer.
+    </p>
+    <div class="hero-stats">
+      <div>
+        <span class="stat-label">Sector</span>
+        <span class="stat-value">Healthcare / Advocacy</span>
+      </div>
+      <div>
+        <span class="stat-label">Deliverable</span>
+        <span class="stat-value">Full Identity System</span>
+      </div>
+      <div>
+        <span class="stat-label">Disciplines</span>
+        <span class="stat-value">Branding, Strategy, Art Direction</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- PROBLEM -->
+<section>
+  <div class="section-label" data-num="01">The Problem</div>
+  <div class="problem-grid">
+    <div class="reveal">
+      <h2 class="problem-heading">
+        Three things in<br>
+        <em>tension</em>
+      </h2>
+
+      <div class="tension-list" style="margin-top:40px;">
+        <div class="tension-item">
+          <div class="tension-dot"></div>
+          Emotional Safety — the user must feel held, not exposed
+        </div>
+        <div class="tension-item">
+          <div class="tension-dot"></div>
+          Institutional Credibility — it must communicate professional legitimacy
+        </div>
+        <div class="tension-item">
+          <div class="tension-dot"></div>
+          Accessibility — especially for users in acute distress
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal reveal-delay-2">
+      <p class="body-text">
+        CVTC's existing visual identity had the same problem that plagues most healthcare and advocacy organizations: it leaned into institutional neutrality. Clinically distant. Safe in the wrong way.
+      </p>
+      <p class="body-text" style="margin-top:24px;">
+        The alternative — leading with emotional imagery or heavy messaging — creates its own failure. Centering trauma visually can feel extractive. It overwhelms rather than orients. It asks something of the viewer before it offers anything.
+      </p>
+      <p class="body-text" style="margin-top:24px;">
+        The problem wasn't a bad logo. It was a system that hadn't asked the right question.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- REFRAME -->
+<div class="reframe">
+  <div class="reframe-inner reveal">
+    <div class="reframe-label">The Insight · Reframe</div>
+    <div class="reframe-from">"How do we make this look more engaging?"</div>
+    <span class="reframe-arrow">↓</span>
+    <div class="reframe-to">
+      "How do we make this feel<br>
+      <em>safe to enter?</em>"
+    </div>
+    <p class="reframe-caption">
+      Trust in trauma-informed environments is built through consistency and clarity — not emotional intensity. People engaging with CVTC are not browsing a service. They are seeking help under urgency or emotional strain. In that context, branding is not persuasion. It is orientation.
+    </p>
+  </div>
+</div>
+
+<!-- DESIGN DIRECTION -->
+<section>
+  <div class="section-label" data-num="02">Design Direction</div>
+  <div class="direction-grid">
+    <div class="direction-principles reveal">
+      <div class="principle">
+        <div class="principle-word">Clarity</div>
+        <div class="principle-def">Every element has a reason to be there. Nothing competes. Hierarchy is unambiguous at first glance.</div>
+      </div>
+      <div class="principle">
+        <div class="principle-word">Calm</div>
+        <div class="principle-def">No urgency tones, no harsh contrast. The color system avoids both clinical coldness and emotional saturation.</div>
+      </div>
+      <div class="principle">
+        <div class="principle-word">Containment</div>
+        <div class="principle-def">The layout structure reduces cognitive load. Every touchpoint feels stable — like a room that holds you rather than demands from you.</div>
+      </div>
+    </div>
+
+    <div class="direction-body reveal reveal-delay-2">
+      <p class="body-text">
+        The identity was not built to express. It was built to reduce friction. That distinction drove every decision in the system.
+      </p>
+      <p class="body-text" style="margin-top:24px;">
+        Where other organizations reach for symbols of hope — outstretched hands, sunrise metaphors, bold color — this system works by subtraction. What you remove matters more than what you add.
+      </p>
+
+      <div class="decision-list" style="margin-top:40px;">
+        <div class="decision-item">
+          <span class="decision-num">—</span>
+          <span class="decision-text">A restrained typographic system that prioritizes readability and consistency over expression</span>
+        </div>
+        <div class="decision-item">
+          <span class="decision-num">—</span>
+          <span class="decision-text">A simplified layout structure designed to reduce cognitive load at every entry point</span>
+        </div>
+        <div class="decision-item">
+          <span class="decision-num">—</span>
+          <span class="decision-text">A controlled color system that avoids harsh contrast and urgency-driven tones</span>
+        </div>
+        <div class="decision-item">
+          <span class="decision-num">—</span>
+          <span class="decision-text">Minimal imagery to prevent emotional projection or misinterpretation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRAND SYSTEM -->
+<section style="padding-top:0;">
+  <div class="section-label" data-num="03">Identity System</div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:8px;" class="reveal">
+
+    <!-- Color -->
+    <div class="color-system" style="grid-column:1/-1;">
+      <div class="color-system-label">Color System</div>
+      <div class="swatches">
+        <div class="swatch">
+          <div class="swatch-block" style="background:#1E2B2F;"></div>
+          <span class="swatch-name">Slate</span>
+          <span class="swatch-hex">#1E2B2F</span>
+          <span class="swatch-role">Primary text & anchor</span>
+        </div>
+        <div class="swatch">
+          <div class="swatch-block" style="background:#3A4A52;"></div>
+          <span class="swatch-name">Deep Slate</span>
+          <span class="swatch-hex">#3A4A52</span>
+          <span class="swatch-role">Secondary surfaces</span>
+        </div>
+        <div class="swatch">
+          <div class="swatch-block" style="background:#7A9E8E;border:1px solid rgba(0,0,0,0.05)"></div>
+          <span class="swatch-name">Sage</span>
+          <span class="swatch-hex">#7A9E8E</span>
+          <span class="swatch-role">Accent & hierarchy</span>
+        </div>
+        <div class="swatch">
+          <div class="swatch-block" style="background:#C8BFB0;border:1px solid rgba(0,0,0,0.05)"></div>
+          <span class="swatch-name">Stone</span>
+          <span class="swatch-hex">#C8BFB0</span>
+          <span class="swatch-role">Dividers & support</span>
+        </div>
+        <div class="swatch">
+          <div class="swatch-block" style="background:#E8DDD0;border:1px solid rgba(0,0,0,0.06)"></div>
+          <span class="swatch-name">Warm White</span>
+          <span class="swatch-hex">#E8DDD0</span>
+          <span class="swatch-role">Backgrounds</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Type -->
+    <div class="type-system reveal reveal-delay-1">
+      <div class="type-label">Typography</div>
+      <div class="type-specimen">
+        <div class="type-row">
+          <div class="type-role">Display — DM Serif Display</div>
+          <div class="type-display" style="color:var(--cvtc-slate)">AaBbCc</div>
+          <div class="type-name">Warmth · Legibility · Trust</div>
+        </div>
+        <div class="type-row">
+          <div class="type-role">Body — Crimson Pro 300</div>
+          <div class="type-body-specimen" style="color:var(--cvtc-slate)">Information without urgency. Designed to be read slowly.</div>
+          <div class="type-name">Calm · Accessible · Human</div>
+        </div>
+        <div class="type-row">
+          <div class="type-role">Labels — IBM Plex Mono</div>
+          <div class="type-mono-specimen" style="color:rgba(58,74,82,0.7)">SUPPORT · ADVOCACY · CARE</div>
+          <div class="type-name">Structure · Clarity</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mockup -->
+    <div class="mockup-panel reveal reveal-delay-2">
+      <div class="mockup-card">
+        <div class="mockup-eyebrow">Crisis Support</div>
+        <div class="mockup-heading">You are in the right place.</div>
+        <div class="mockup-body">Our advocates are available to help you navigate next steps at your own pace. There is no pressure here.</div>
+        <div class="mockup-btn">Connect with an advocate →</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SYSTEMS -->
+<section style="background:#EDE8DF; margin:0; padding:100px 48px;">
+  <div class="section-label" data-num="04">System Thinking</div>
+
+  <div style="max-width:640px;" class="reveal">
+    <p class="body-text">
+      CVTC doesn't have one user. It has many — across crisis support, healthcare navigation, legal advocacy, and community outreach. Each context requires a different emotional register.
+    </p>
+    <p class="body-text" style="margin-top:20px;">
+      The system was designed for <em>continuity over variation</em>. No matter where someone encounters CVTC — a hotline card, an intake form, a digital resource — the experience should feel like the same room.
+    </p>
+  </div>
+
+  <div class="touchpoints reveal reveal-delay-1" style="margin-top:56px;">
+    <div class="touchpoint">
+      <svg class="touchpoint-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="6" width="24" height="18" rx="1" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="4" y1="11" x2="28" y2="11" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="9" y1="6" x2="9" y2="24" stroke="currentColor" stroke-width="1"/>
+      </svg>
+      <div class="touchpoint-title">Informational<br>Materials</div>
+      <div class="touchpoint-desc">Brochures, resource guides, community-facing print</div>
+    </div>
+    <div class="touchpoint">
+      <svg class="touchpoint-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6" y="4" width="20" height="26" rx="1" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="10" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="1"/>
+        <line x1="10" y1="16" x2="22" y2="16" stroke="currentColor" stroke-width="1"/>
+        <line x1="10" y1="20" x2="17" y2="20" stroke="currentColor" stroke-width="1"/>
+      </svg>
+      <div class="touchpoint-title">Intake &amp; Support<br>Documentation</div>
+      <div class="touchpoint-desc">Forms, intake sheets, case management materials</div>
+    </div>
+    <div class="touchpoint">
+      <svg class="touchpoint-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="7" width="26" height="18" rx="2" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="3" y1="25" x2="7" y2="28" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="29" y1="25" x2="25" y2="28" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="7" y1="28" x2="25" y2="28" stroke="currentColor" stroke-width="1"/>
+      </svg>
+      <div class="touchpoint-title">Digital<br>Platforms</div>
+      <div class="touchpoint-desc">Website, resource hub, crisis navigation tools</div>
+    </div>
+    <div class="touchpoint">
+      <svg class="touchpoint-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="16" y1="8" x2="16" y2="16" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="16" y1="16" x2="21" y2="21" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+      <div class="touchpoint-title">Community<br>Outreach</div>
+      <div class="touchpoint-desc">Event materials, partner-facing collateral, signage</div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOME -->
+<section>
+  <div class="section-label" data-num="05">Outcome</div>
+  <div class="outcome-section">
+    <div class="pull-quote reveal">
+      "The result is a system that does not compete for attention, but supports understanding and trust in moments where clarity matters most."
+    </div>
+    <div class="reveal reveal-delay-2">
+      <p class="body-text">
+        The redesigned identity positions CVTC as a grounded, accessible, and emotionally safe organization — not through bold claims, but through the structural experience of encountering it.
+      </p>
+      <p class="body-text" style="margin-top:24px;">
+        The system communicates through restraint. It does not tell the viewer how to feel. It simply holds steady, at every touchpoint, so that the person seeking help can spend their energy on what actually matters.
+      </p>
+      <p class="body-text" style="margin-top:24px;">
+        That is what a well-designed identity system can do in a high-stakes context: it removes one more source of friction from an already difficult path.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- REFLECTION -->
+<div class="reflection">
+  <div class="reflection-inner reveal">
+    <div class="section-label" data-num="06" style="margin-bottom:32px;">Designer's Perspective</div>
+    <h2 class="reflection-heading">
+      Design as<br><em>responsibility</em>
+    </h2>
+    <p class="body-text">
+      This project is a reflection of how I think about design when the stakes are not aesthetic — they're human. The question is never what should this look like. It's what does this need to do.
+    </p>
+
+    <div class="reflection-list">
+      <div class="reflection-item">
+        <span class="reflection-key">Trauma-Informed<br>Design Thinking</span>
+        <span class="reflection-val">Understanding how users in distress process information — and designing systems that meet them there without adding load.</span>
+      </div>
+      <div class="reflection-item">
+        <span class="reflection-key">Institutional<br>Communication</span>
+        <span class="reflection-val">Building credibility and trust through consistency — not through visual performance or emotional appeal.</span>
+      </div>
+      <div class="reflection-item">
+        <span class="reflection-key">Accessibility Through<br>Clarity</span>
+        <span class="reflection-val">True accessibility is not just compliance. It is designing so that anyone — including someone in crisis — can navigate without friction.</span>
+      </div>
+      <div class="reflection-item">
+        <span class="reflection-key">Emotional<br>Responsibility</span>
+        <span class="reflection-val">The designer's role in sensitive contexts is to create stability, not expression. To hold space, not command attention.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer-nav">
+  <span class="footer-credit">Bastien Design · CVTC Brand Identity Redesign</span>
+  <a href="#" class="footer-next">Next Project</a>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+
+  document.querySelectorAll('a, button, .touchpoint').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

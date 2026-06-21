@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bastien Design — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink:        #0f0e0c;
+  --cream:      #f5f1eb;
+  --warm-white: #faf8f5;
+  --parchment:  #ede8e0;
+  --accent:     #7a2318;
+  --gold:       #d4a853;
+  --gold-pale:  #f0e4c4;
+  --mid:        #6b6560;
+  --border:     rgba(15,14,12,0.10);
+  --border-med: rgba(15,14,12,0.18);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Crimson Pro', Georgia, serif;
+  background: var(--warm-white);
+  color: var(--ink);
+  cursor: none;
+  overflow-x: hidden;
+}
+
+/* CURSOR */
+#cursor {
+  width: 9px; height: 9px;
+  background: var(--ink);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: transform 0.18s ease, background 0.25s ease, opacity 0.2s;
+}
+#cursor.hover { transform: translate(-50%,-50%) scale(4); background: var(--accent); }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  padding: 20px 52px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(250,248,245,0.94);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  transition: border-color 0.3s;
+}
+.nav-logo {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+  text-decoration: none; color: var(--ink);
+}
+.nav-links { display: flex; gap: 36px; align-items: center; }
+.nav-link {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  text-decoration: none; color: var(--mid);
+  border-bottom: 1px solid transparent; transition: color 0.2s, border-color 0.2s;
+}
+.nav-link:hover, .nav-link.active { color: var(--ink); border-color: var(--ink); }
+
+/* REVEAL */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.75s ease, transform 0.75s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* SECTION LABEL */
+.section-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--mid); margin-bottom: 40px;
+}
+
+/* ═══════════════════════════════
+   HERO — editorial masthead
+═══════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  padding: 0 52px 72px;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: var(--warm-white);
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 38vw; height: 100%;
+  background: var(--gold-pale);
+  z-index: 0;
+  clip-path: polygon(12% 0, 100% 0, 100% 100%, 0% 100%);
+}
+.hero-content {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column;
+  justify-content: flex-end;
+  padding-top: 160px;
+  max-width: 800px;
+}
+.hero-eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--mid); margin-bottom: 28px;
+}
+.hero-name {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: clamp(72px, 10vw, 136px);
+  font-weight: 400; line-height: 0.9;
+  color: var(--ink); letter-spacing: -0.01em;
+}
+.hero-name em { font-style: italic; color: var(--accent); }
+.hero-role {
+  font-size: 20px; font-weight: 300; line-height: 1.6;
+  color: var(--mid); margin-top: 28px; max-width: 480px;
+}
+.hero-rule {
+  width: 48px; height: 1px;
+  background: var(--accent); margin: 32px 0;
+}
+.hero-meta {
+  display: flex; gap: 0;
+  border-top: 1px solid var(--border);
+  padding-top: 28px; margin-top: 48px;
+}
+.hero-meta-item {
+  display: flex; flex-direction: column; gap: 6px;
+  padding-right: 48px;
+  border-right: 1px solid var(--border);
+  margin-right: 48px;
+}
+.hero-meta-item:last-child { border-right: none; }
+.hmk {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--mid);
+}
+.hmv { font-size: 13px; font-weight: 300; color: var(--ink); }
+
+/* decorative angled text in hero bg */
+.hero-bg-text {
+  position: absolute; z-index: 0;
+  right: -20px; bottom: 80px;
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: clamp(120px, 18vw, 240px);
+  font-weight: 400; font-style: italic;
+  color: rgba(212,168,83,0.18);
+  letter-spacing: -0.02em;
+  line-height: 1; white-space: nowrap;
+  user-select: none;
+  transform: rotate(-4deg) translateX(8%);
+}
+
+/* ═══════════════════════════════
+   MARQUEE STRIP
+═══════════════════════════════ */
+.strip {
+  background: var(--accent);
+  padding: 14px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.strip-inner {
+  display: inline-flex; gap: 0;
+  animation: marquee 22s linear infinite;
+}
+.strip-item {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(245,241,235,0.7);
+  padding: 0 36px;
+}
+.strip-sep {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 14px; font-style: italic;
+  color: rgba(212,168,83,0.7);
+  padding: 0 4px;
+}
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ═══════════════════════════════
+   ABOUT INTRO — editorial two-col
+═══════════════════════════════ */
+.about-intro {
+  background: var(--warm-white);
+  padding: 120px 52px;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 96px;
+  align-items: start;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.about-left {}
+.about-left .big-initial {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 120px; line-height: 1;
+  font-weight: 400; font-style: italic;
+  color: var(--gold-pale);
+  display: block; margin-bottom: 0;
+  margin-left: -6px;
+}
+.about-left h2 {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: clamp(32px, 3.5vw, 48px); font-weight: 400; line-height: 1.1;
+  color: var(--ink); margin-top: -32px; position: relative;
+}
+.about-left h2 em { font-style: italic; color: var(--accent); }
+.about-right { padding-top: 8px; }
+.about-right p {
+  font-size: 19px; font-weight: 300; line-height: 1.8; color: #3a3632;
+}
+.about-right p + p { margin-top: 24px; }
+.about-closing {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 22px; font-weight: 400; font-style: italic;
+  color: var(--accent); margin-top: 32px;
+  border-top: 1px solid var(--border); padding-top: 24px;
+}
+
+/* ═══════════════════════════════
+   WORK — asymmetric project grid
+═══════════════════════════════ */
+.work-section { background: var(--cream); padding: 120px 52px; }
+.work-header {
+  max-width: 1200px; margin: 0 auto 72px;
+  display: flex; align-items: baseline; justify-content: space-between;
+}
+.work-title {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: clamp(40px, 5vw, 64px); font-weight: 400; line-height: 1.05;
+  color: var(--ink);
+}
+.work-title em { font-style: italic; color: var(--accent); }
+.view-all {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--mid); text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s, border-color 0.2s; cursor: none;
+}
+.view-all:hover { color: var(--ink); border-color: var(--ink); }
+
+/* Bento-style grid */
+.project-bento {
+  max-width: 1200px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: auto;
+  gap: 2px;
+}
+
+.p-card {
+  background: var(--warm-white);
+  border: 1px solid var(--border);
+  padding: 44px 40px;
+  display: flex; flex-direction: column;
+  justify-content: space-between;
+  text-decoration: none; color: inherit;
+  cursor: none;
+  transition: background 0.25s ease;
+  min-height: 320px;
+}
+.p-card:hover { background: var(--parchment); }
+.p-card:hover .p-arrow { opacity: 1; transform: translate(3px, -3px); }
+
+.p-card.span-2 { grid-column: span 2; }
+.p-card.span-3 { grid-column: span 3; min-height: auto; padding: 36px 40px; }
+.p-card.tall   { min-height: 440px; }
+
+.p-card.featured { background: var(--ink); }
+.p-card.featured:hover { background: #1a1815; }
+.p-card.featured .p-num { color: rgba(245,241,235,0.3); }
+.p-card.featured .p-cat { color: var(--gold); border-color: rgba(212,168,83,0.25); }
+.p-card.featured .p-name { color: var(--cream); }
+.p-card.featured .p-name em { color: var(--gold); }
+.p-card.featured .p-desc { color: rgba(245,241,235,0.5); }
+.p-card.featured .p-arrow { color: var(--gold); }
+.p-card.featured .p-tags .tag { border-color: rgba(255,255,255,0.12); color: rgba(245,241,235,0.45); }
+
+.p-card.accent-bg { background: var(--gold-pale); }
+.p-card.accent-bg:hover { background: #e8d9b0; }
+
+.p-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 36px; }
+.p-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; color: var(--mid);
+}
+.p-cat {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--accent); border: 1px solid rgba(122,35,24,0.18);
+  padding: 4px 10px;
+}
+
+.p-body { flex: 1; }
+.p-name {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: clamp(24px, 2.8vw, 36px); font-weight: 400; line-height: 1.1;
+  color: var(--ink); margin-bottom: 16px;
+}
+.p-name em { font-style: italic; color: var(--accent); }
+.p-desc {
+  font-size: 15px; font-weight: 300; line-height: 1.7;
+  color: var(--mid); max-width: 380px;
+}
+
+.p-footer { margin-top: 28px; display: flex; align-items: flex-end; justify-content: space-between; }
+.p-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--mid); border: 1px solid var(--border); padding: 4px 8px;
+}
+.p-arrow {
+  font-size: 18px; color: var(--accent);
+  opacity: 0; transition: opacity 0.2s, transform 0.2s;
+  line-height: 1;
+}
+
+/* Horizontal list card (span-3) */
+.p-card.span-3 .p-body { display: flex; align-items: center; gap: 48px; }
+.p-card.span-3 .p-name { font-size: 22px; margin: 0; }
+.p-card.span-3 .p-desc { font-size: 14px; }
+.p-card.span-3 .p-footer { margin-top: 0; }
+
+/* placeholder image block inside card */
+.p-image {
+  background: var(--parchment);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 28px;
+}
+.p-image.tall-img { height: 220px; }
+.p-image.short-img { height: 140px; }
+.p-image span {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(15,14,12,0.25);
+}
+.p-card.featured .p-image { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.08); }
+.p-card.featured .p-image span { color: rgba(245,241,235,0.2); }
+
+/* ═══════════════════════════════
+   SERVICES — horizontal scroll list
+═══════════════════════════════ */
+.services { background: var(--warm-white); padding: 120px 52px; }
+.services-inner { max-width: 1200px; margin: 0 auto; }
+.services-top {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 96px; align-items: end; margin-bottom: 72px;
+}
+.services-hed {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: clamp(34px, 4vw, 52px); font-weight: 400; line-height: 1.1;
+  color: var(--ink);
+}
+.services-hed em { font-style: italic; color: var(--accent); }
+.services-body {
+  font-size: 18px; font-weight: 300; line-height: 1.75; color: #4a4642;
+}
+.services-list { display: flex; flex-direction: column; }
+.svc-row {
+  display: grid;
+  grid-template-columns: 48px 1fr 1fr 120px;
+  gap: 32px;
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  align-items: center;
+}
+.svc-row:last-child { border-bottom: 1px solid var(--border); }
+.svc-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; color: var(--mid);
+}
+.svc-name {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 24px; font-weight: 400; color: var(--ink);
+}
+.svc-name em { font-style: italic; }
+.svc-desc { font-size: 15px; font-weight: 300; line-height: 1.6; color: var(--mid); }
+.svc-pill {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--accent); border: 1px solid rgba(122,35,24,0.2);
+  padding: 6px 12px; text-align: center; justify-self: end;
+}
+
+/* ═══════════════════════════════
+   PULL QUOTE — accent stripe
+═══════════════════════════════ */
+.pull-quote { background: var(--cream); padding: 100px 52px; }
+.pull-quote-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 2fr; gap: 80px; align-items: center;
+}
+.pq-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mid);
+}
+.pq-line {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: clamp(26px, 3.5vw, 44px); font-weight: 400; font-style: italic;
+  color: var(--ink); line-height: 1.2;
+}
+.pq-line strong { color: var(--accent); font-style: normal; }
+
+/* ═══════════════════════════════
+   PROCESS — numbered cells
+═══════════════════════════════ */
+.process { background: var(--warm-white); padding: 120px 52px; }
+.process-inner { max-width: 1200px; margin: 0 auto; }
+.process-hed {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: clamp(34px, 4vw, 52px); font-weight: 400; line-height: 1.1;
+  color: var(--ink); margin-bottom: 72px;
+}
+.process-hed em { font-style: italic; color: var(--accent); }
+.process-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; background: var(--border); border: 1px solid var(--border);
+}
+.proc-cell { background: var(--warm-white); padding: 44px 36px; }
+.proc-big {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 64px; font-weight: 400; font-style: italic;
+  color: var(--gold-pale); line-height: 1; margin-bottom: 24px;
+  display: block;
+}
+.proc-title {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 22px; font-weight: 400; color: var(--ink); margin-bottom: 12px; line-height: 1.15;
+}
+.proc-title em { font-style: italic; color: var(--accent); }
+.proc-body { font-size: 15px; font-weight: 300; line-height: 1.7; color: var(--mid); }
+
+/* ═══════════════════════════════
+   STATS
+═══════════════════════════════ */
+.stats { background: var(--ink); padding: 72px 52px; }
+.stats-grid {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; background: rgba(245,241,235,0.07);
+  border: 1px solid rgba(245,241,235,0.07);
+}
+.stat-cell { background: var(--ink); padding: 44px 36px; }
+.stat-big {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 56px; font-weight: 400; color: var(--gold); line-height: 1; margin-bottom: 12px;
+}
+.stat-body { font-size: 14px; font-weight: 300; line-height: 1.6; color: rgba(245,241,235,0.42); }
+
+/* ═══════════════════════════════
+   CONTACT CTA
+═══════════════════════════════ */
+.contact-cta { background: var(--cream); padding: 120px 52px; border-top: 1px solid var(--border); }
+.contact-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 96px; align-items: start;
+}
+.cta-left h2 {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: clamp(36px, 5vw, 64px); font-weight: 400; line-height: 1.05; color: var(--ink);
+  margin-bottom: 24px;
+}
+.cta-left h2 em { font-style: italic; color: var(--accent); }
+.cta-left p { font-size: 18px; font-weight: 300; line-height: 1.75; color: #4a4642; }
+.cta-right { padding-top: 8px; }
+.cta-row {
+  display: grid; grid-template-columns: 100px 1fr; gap: 16px;
+  padding: 18px 0; border-bottom: 1px solid var(--border);
+}
+.cta-key {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--mid); padding-top: 3px;
+}
+.cta-val { font-size: 15px; font-weight: 300; color: var(--ink); text-decoration: none; }
+a.cta-val { border-bottom: 1px solid transparent; transition: border-color 0.2s; cursor: none; }
+a.cta-val:hover { border-color: var(--ink); }
+
+/* FOOTER */
+footer {
+  background: var(--ink);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 36px 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-left {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: rgba(245,241,235,0.28);
+}
+.footer-links { display: flex; gap: 28px; }
+.footer-link {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: rgba(245,241,235,0.38); text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s, border-color 0.2s; cursor: none;
+}
+.footer-link:hover { color: var(--cream); border-color: var(--cream); }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  nav { padding: 18px 24px; }
+  .hero { padding: 0 24px 56px; }
+  .hero::after { width: 0; }
+  .hero-bg-text { display: none; }
+  .hero-meta { flex-wrap: wrap; gap: 20px; }
+  .hero-meta-item { border-right: none; padding-right: 0; margin-right: 0; }
+  .about-intro { grid-template-columns: 1fr; gap: 40px; padding: 80px 24px; }
+  .work-section, .services, .process, .contact-cta, .pull-quote { padding: 80px 24px; }
+  .stats { padding: 56px 24px; }
+  .project-bento { grid-template-columns: 1fr; }
+  .p-card.span-2, .p-card.span-3 { grid-column: 1; }
+  .p-card.span-3 .p-body { flex-direction: column; gap: 12px; align-items: flex-start; }
+  .svc-row { grid-template-columns: 32px 1fr; }
+  .svc-desc, .svc-pill { display: none; }
+  .services-top, .contact-inner, .pull-quote-inner { grid-template-columns: 1fr; gap: 40px; }
+  .process-grid { grid-template-columns: 1fr 1fr; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Bastien Design</a>
+  <div class="nav-links">
+    <a class="nav-link active" href="#">Work</a>
+    <a class="nav-link" href="about.html">About</a>
+    <a class="nav-link" href="#">Contact</a>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero">
+    <p class="hero-bg-text">Bastien.</p>
+    <div class="hero-content">
+      <p class="hero-eyebrow reveal">Graphic Design · Brand Strategy · Cultural Identity · Brooklyn, NY</p>
+      <h1 class="hero-name reveal reveal-delay-1">Patricia<br><em>Germain.</em></h1>
+      <p class="hero-rule reveal reveal-delay-2"></p>
+      <p class="hero-role reveal reveal-delay-2">A graphic designer and brand strategist who turns cultural insight into identity — designing for culture, place, and experience.</p>
+      <div class="hero-meta reveal reveal-delay-3">
+        <div class="hero-meta-item">
+          <span class="hmk">Studio</span>
+          <span class="hmv">Bastien Design</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="hmk">Based</span>
+          <span class="hmv">Brooklyn, NY</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="hmk">Experience</span>
+          <span class="hmv">17+ years hospitality</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="hmk">Countries</span>
+          <span class="hmv">70+ traveled</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MARQUEE STRIP ═══ -->
+<div class="strip">
+  <div class="strip-inner">
+    <span class="strip-item">Brand Identity</span><span class="strip-sep">·</span>
+    <span class="strip-item">Hospitality Design</span><span class="strip-sep">·</span>
+    <span class="strip-item">Campaign Strategy</span><span class="strip-sep">·</span>
+    <span class="strip-item">Cultural Branding</span><span class="strip-sep">·</span>
+    <span class="strip-item">Naming Architecture</span><span class="strip-sep">·</span>
+    <span class="strip-item">Visual Identity</span><span class="strip-sep">·</span>
+    <span class="strip-item">Content Design</span><span class="strip-sep">·</span>
+    <span class="strip-item">OOH Design</span><span class="strip-sep">·</span>
+    <span class="strip-item">Brand Strategy</span><span class="strip-sep">·</span>
+    <span class="strip-item">Brand Identity</span><span class="strip-sep">·</span>
+    <span class="strip-item">Hospitality Design</span><span class="strip-sep">·</span>
+    <span class="strip-item">Campaign Strategy</span><span class="strip-sep">·</span>
+    <span class="strip-item">Cultural Branding</span><span class="strip-sep">·</span>
+    <span class="strip-item">Naming Architecture</span><span class="strip-sep">·</span>
+    <span class="strip-item">Visual Identity</span><span class="strip-sep">·</span>
+    <span class="strip-item">Content Design</span><span class="strip-sep">·</span>
+    <span class="strip-item">OOH Design</span><span class="strip-sep">·</span>
+    <span class="strip-item">Brand Strategy</span><span class="strip-sep">·</span>
+  </div>
+</div>
+
+<!-- ═══ ABOUT INTRO ═══ -->
+<section style="background: var(--warm-white); padding: 0 0;">
+  <div class="about-intro reveal">
+    <div class="about-left">
+      <span class="big-initial">B.</span>
+      <h2>Built on cultural<br><em>fluency.</em></h2>
+    </div>
+    <div class="about-right">
+      <p>Bastien Design is a brand strategy and design practice rooted in hospitality, cultural identity, and the lived experience of being from everywhere. The practice was built over seventeen years of specialty coffee consulting across New York, Dubai, Abu Dhabi, and Saudi Arabia — and over seventy countries visited, many more than once.</p>
+      <p>Every project begins with the same question: what is this place actually saying, and whose language is it speaking? The work is the translation.</p>
+      <p class="about-closing">That's what I bring to every brand, every brief, every room.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WORK GRID ═══ -->
+<section class="work-section">
+  <div class="work-header reveal">
+    <h2 class="work-title">Selected<br><em>work.</em></h2>
+    <a class="view-all" href="#">All projects →</a>
+  </div>
+
+  <div class="project-bento">
+
+    <!-- Card 1 — Featured, spans 2 cols, dark -->
+    <a class="p-card featured span-2 tall reveal" href="fann-men-haiti-case-study.html">
+      <div>
+        <div class="p-top">
+          <span class="p-num">01</span>
+          <span class="p-cat">Campaign · Tourism</span>
+        </div>
+        <div class="p-image tall-img">
+          <span>Campaign visual</span>
+        </div>
+        <div class="p-body">
+          <p class="p-name">Fann Men —<br><em>Ayiti Kanpe.</em></p>
+          <p class="p-desc">Speculative rebrand of Haiti's tourism identity, anchored in Jacmel. A campaign built for the diaspora who already belong.</p>
+        </div>
+      </div>
+      <div class="p-footer">
+        <div class="p-tags">
+          <span class="tag">Brand Platform</span>
+          <span class="tag">OOH</span>
+          <span class="tag">Speculative</span>
+        </div>
+        <span class="p-arrow">↗</span>
+      </div>
+    </a>
+
+    <!-- Card 2 — single col -->
+    <a class="p-card reveal" href="#">
+      <div>
+        <div class="p-top">
+          <span class="p-num">02</span>
+          <span class="p-cat">Hospitality</span>
+        </div>
+        <div class="p-image short-img">
+          <span>Identity mockup</span>
+        </div>
+        <div class="p-body">
+          <p class="p-name">Le Caye<br><em>Bastien</em></p>
+          <p class="p-desc">Luxury boutique hotel concept rooted in Haitian cultural identity.</p>
+        </div>
+      </div>
+      <div class="p-footer">
+        <div class="p-tags">
+          <span class="tag">Hotel Brand</span>
+          <span class="tag">Speculative</span>
+        </div>
+        <span class="p-arrow">↗</span>
+      </div>
+    </a>
+
+    <!-- Card 3 — accent bg, single col -->
+    <a class="p-card reveal" style="background: #6B3D2A;" href="#">
+      <div>
+        <div class="p-top">
+          <span class="p-num" style="color: rgba(232,221,200,0.4);">03</span>
+          <span class="p-cat" style="color: var(--gold); border-color: rgba(212,168,83,0.3);">Brand Identity</span>
+        </div>
+        <div class="p-image short-img" style="background: rgba(255,255,255,0.06); border-color: rgba(232,221,200,0.1);">
+          <span style="color: rgba(232,221,200,0.2);">Identity mockup</span>
+        </div>
+        <div class="p-body">
+          <p class="p-name" style="color: #E8DDC8;"><em>Anju</em></p>
+          <p class="p-desc" style="color: rgba(232,221,200,0.6);">Korean bar and lounge brand. Visual identity referencing traditional Minhwa patterns and hanok architecture.</p>
+        </div>
+      </div>
+      <div class="p-footer">
+        <div class="p-tags">
+          <span class="tag" style="color: rgba(232,221,200,0.5); border-color: rgba(232,221,200,0.15);">Korean Culture</span>
+          <span class="tag" style="color: rgba(232,221,200,0.5); border-color: rgba(232,221,200,0.15);">Hospitality</span>
+        </div>
+        <span class="p-arrow" style="color: var(--gold);">↗</span>
+      </div>
+    </a>
+
+    <!-- Card 4 — horizontal full width -->
+    <a class="p-card span-3 reveal" href="#">
+      <div>
+        <div class="p-top">
+          <span class="p-num">04</span>
+          <span class="p-cat">Content · Channel</span>
+        </div>
+        <div class="p-image short-img">
+          <span>Channel visual</span>
+        </div>
+        <div class="p-body">
+          <p class="p-name">The Cultural <em>Brief</em></p>
+          <p class="p-desc">TikTok-primary design and travel channel. Every city is a brief a designer reads. Next episode: a silversmith in Seoul.</p>
+        </div>
+      </div>
+      <div class="p-footer">
+        <div class="p-tags">
+          <span class="tag">TikTok</span>
+          <span class="tag">YouTube</span>
+          <span class="tag">Substack</span>
+        </div>
+        <span class="p-arrow">↗</span>
+      </div>
+    </a>
+
+    <!-- Card 5 — span 2 -->
+    <a class="p-card span-2 reveal" href="#">
+      <div>
+        <div class="p-top">
+          <span class="p-num">05</span>
+          <span class="p-cat">Nonprofit</span>
+        </div>
+        <div class="p-image short-img">
+          <span>Identity mockup</span>
+        </div>
+        <div class="p-body">
+          <p class="p-name">Crime Victims <em>Treatment Center</em></p>
+          <p class="p-desc">Nonprofit visual identity redesign. Strategic reframe and complete visual identity system.</p>
+        </div>
+      </div>
+      <div class="p-footer">
+        <div class="p-tags">
+          <span class="tag">Identity</span>
+          <span class="tag">Strategy</span>
+          <span class="tag">Nonprofit</span>
+        </div>
+        <span class="p-arrow">↗</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- ═══ PULL QUOTE ═══ -->
+<section class="pull-quote">
+  <div class="pull-quote-inner reveal">
+    <div>
+      <p class="section-label">The premise</p>
+    </div>
+    <p class="pq-line">"The most powerful brands are <strong>culturally specific</strong> — not broad, not safe. Rooted in a place, a history, a community."</p>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section class="services">
+  <div class="services-inner">
+    <div class="services-top reveal">
+      <h2 class="services-hed">What<br><em>I do.</em></h2>
+      <p class="services-body">The practice spans brand identity, campaign strategy, and content design. Every engagement is built around a single method — read the place, name the tension, build the reframe.</p>
+    </div>
+    <div class="services-list reveal">
+      <div class="svc-row">
+        <span class="svc-num">01</span>
+        <p class="svc-name">Brand <em>Identity</em></p>
+        <p class="svc-desc">Visual systems, naming, color strategy, typography, pattern, and icon development — from concept through production.</p>
+        <span class="svc-pill">Core Service</span>
+      </div>
+      <div class="svc-row">
+        <span class="svc-num">02</span>
+        <p class="svc-name">Hospitality <em>Branding</em></p>
+        <p class="svc-desc">Hotels, restaurants, bars, coffee concepts — the full guest experience from first impression to final detail.</p>
+        <span class="svc-pill">Specialty</span>
+      </div>
+      <div class="svc-row">
+        <span class="svc-num">03</span>
+        <p class="svc-name">Campaign <em>Strategy</em></p>
+        <p class="svc-desc">OOH, digital, and print campaigns built around cultural tension and community-first positioning.</p>
+        <span class="svc-pill">Core Service</span>
+      </div>
+      <div class="svc-row">
+        <span class="svc-num">04</span>
+        <p class="svc-name">Content &amp; Channel <em>Design</em></p>
+        <p class="svc-desc">Visual storytelling for TikTok, YouTube, and Substack — design as editorial medium.</p>
+        <span class="svc-pill">Emerging</span>
+      </div>
+      <div class="svc-row">
+        <span class="svc-num">05</span>
+        <p class="svc-name">Consulting &amp; <em>Advisory</em></p>
+        <p class="svc-desc">Specialty coffee, hospitality operations, and brand positioning for spaces entering new markets.</p>
+        <span class="svc-pill">Advisory</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROCESS ═══ -->
+<section class="process">
+  <div class="process-inner">
+    <p class="section-label reveal">How the work gets made</p>
+    <h2 class="process-hed reveal">A method built on<br><em>close reading.</em></h2>
+    <div class="process-grid reveal">
+      <div class="proc-cell">
+        <span class="proc-big">01</span>
+        <h3 class="proc-title">Read the <em>place.</em></h3>
+        <p class="proc-body">History, neighborhood, community, material culture. What does this place carry? What has been said about it that isn't true?</p>
+      </div>
+      <div class="proc-cell">
+        <span class="proc-big">02</span>
+        <h3 class="proc-title">Name the <em>tension.</em></h3>
+        <p class="proc-body">The gap between what a place is and what the dominant narrative says. The tension is not a problem to resolve — it is the brief.</p>
+      </div>
+      <div class="proc-cell">
+        <span class="proc-big">03</span>
+        <h3 class="proc-title">Build the <em>language.</em></h3>
+        <p class="proc-body">Color, type, pattern, copy. A visual system that speaks the culture it belongs to — not a translation, a voice.</p>
+      </div>
+      <div class="proc-cell">
+        <span class="proc-big">04</span>
+        <h3 class="proc-title">Land the <em>reframe.</em></h3>
+        <p class="proc-body">The goal is never persuasion. The goal is recognition — giving someone language for something they already know to be true.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STATS ═══ -->
+<section class="stats">
+  <div class="stats-grid reveal">
+    <div class="stat-cell">
+      <p class="stat-big">17+</p>
+      <p class="stat-body">Years in specialty coffee and hospitality consulting across four countries.</p>
+    </div>
+    <div class="stat-cell">
+      <p class="stat-big">70+</p>
+      <p class="stat-body">Countries visited. Many more than once. The world as design education.</p>
+    </div>
+    <div class="stat-cell">
+      <p class="stat-big">4</p>
+      <p class="stat-body">Markets: New York, Dubai, Abu Dhabi, Riyadh.</p>
+    </div>
+    <div class="stat-cell">
+      <p class="stat-big">BFA</p>
+      <p class="stat-body">Communication design — graphic design, marketing, and branding. In progress.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT CTA ═══ -->
+<section class="contact-cta">
+  <div class="contact-inner">
+    <div class="cta-left reveal">
+      <h2>Let's build something<br><em>specific.</em></h2>
+      <p>Available for brand identity, hospitality branding, and campaign strategy. Projects that require cultural fluency, lived experience, and design that does not flatten.</p>
+    </div>
+    <div class="cta-right reveal">
+      <div class="cta-row">
+        <span class="cta-key">Email</span>
+        <a class="cta-val" href="mailto:hello@bastiendesign.com">hello@bastiendesign.com</a>
+      </div>
+      <div class="cta-row">
+        <span class="cta-key">Instagram</span>
+        <a class="cta-val" href="#">@bastiendesign</a>
+      </div>
+      <div class="cta-row">
+        <span class="cta-key">TikTok</span>
+        <a class="cta-val" href="#">@theculturalbrief</a>
+      </div>
+      <div class="cta-row">
+        <span class="cta-key">Based</span>
+        <span class="cta-val">Brooklyn, New York</span>
+      </div>
+      <div class="cta-row">
+        <span class="cta-key">Available</span>
+        <span class="cta-val">New clients — 2026</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-left">© 2026 Bastien Design · Brooklyn, NY</span>
+  <nav class="footer-links">
+    <a class="footer-link" href="#">Work</a>
+    <a class="footer-link" href="about.html">About</a>
+    <a class="footer-link" href="#">Contact</a>
+  </nav>
+</footer>
+
+<script>
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+});
+document.querySelectorAll('a, button').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+  el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

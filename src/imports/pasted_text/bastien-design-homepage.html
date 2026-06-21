@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bastien Design — Brand Identity & Creative Direction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0e0c;
+    --cream: #f5f1eb;
+    --warm-white: #faf8f5;
+    --terracotta: #8c4a2f;
+    --gold: #c9a96e;
+    --mid: #6b6560;
+    --border: rgba(15,14,12,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Crimson Pro', Georgia, serif;
+    background: var(--cream);
+    color: var(--ink);
+    cursor: none;
+    overflow-x: hidden;
+  }
+
+  /* cursor */
+  #cursor {
+    width: 10px; height: 10px;
+    background: var(--ink);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s ease, background 0.2s;
+  }
+  #cursor.hover { transform: translate(-50%,-50%) scale(3.5); background: var(--terracotta); }
+
+  /* nav */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 22px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(15,14,12,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .nav-logo {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none; color: var(--cream);
+  }
+  .nav-links { display: flex; gap: 36px; }
+  .nav-links a {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; color: rgba(245,241,235,0.55);
+    border-bottom: 1px solid transparent; transition: color 0.2s, border-color 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--cream); border-color: var(--cream); }
+
+  /* reveal */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── HERO — dark ── */
+  .hero {
+    background: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 48px 80px;
+  }
+  .hero-content { max-width: 900px; padding-top: 160px; }
+  .hero-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 32px;
+  }
+  .hero-title {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: clamp(52px, 8vw, 108px);
+    font-weight: 400; line-height: 0.95;
+    color: var(--cream); margin-bottom: 0;
+  }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: 20px; font-weight: 300; line-height: 1.6;
+    color: rgba(245,241,235,0.65);
+    max-width: 540px; margin-top: 32px;
+  }
+  .hero-meta {
+    display: flex; gap: 48px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 32px; margin-top: 72px;
+  }
+  .meta-item { display: flex; flex-direction: column; gap: 6px; }
+  .meta-key {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: rgba(245,241,235,0.4);
+  }
+  .meta-val { font-size: 13px; font-weight: 300; color: rgba(245,241,235,0.8); }
+
+  /* ── WORK GRID — light ── */
+  .work {
+    background: var(--warm-white);
+    padding: 120px 48px;
+  }
+  .work-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--mid); margin-bottom: 64px;
+  }
+  .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .work-item {
+    position: relative; overflow: hidden;
+    background: rgba(0,0,0,0.03);
+    border: 1px solid var(--border);
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    min-height: 420px; padding: 36px;
+    text-decoration: none;
+    transition: background 0.3s;
+    cursor: none;
+  }
+  .work-item:hover { background: rgba(0,0,0,0.06); }
+  .work-item.featured { grid-column: span 2; min-height: 520px; }
+  .work-item-thumb {
+    position: absolute; inset: 0;
+    background: rgba(0,0,0,0.04);
+    border: 1px dashed rgba(0,0,0,0.1);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .thumb-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: rgba(0,0,0,0.2);
+  }
+  .work-item-meta { position: relative; z-index: 2; }
+  .work-cat {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--mid); margin-bottom: 10px;
+  }
+  .work-title {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: clamp(24px, 3vw, 36px); font-weight: 400; line-height: 1.1;
+    color: var(--ink); margin-bottom: 10px;
+  }
+  .work-title em { font-style: italic; color: var(--terracotta); }
+  .work-desc { font-size: 15px; font-weight: 300; line-height: 1.6; color: var(--mid); max-width: 520px; }
+
+  /* ── SELECTED WORK — dark version ── */
+  .work-dark {
+    background: var(--ink);
+    padding: 120px 48px;
+  }
+  .work-dark .section-label { color: rgba(245,241,235,0.35); }
+  .work-dark .work-item {
+    background: rgba(255,255,255,0.03);
+    border-color: rgba(255,255,255,0.08);
+  }
+  .work-dark .work-item:hover { background: rgba(255,255,255,0.06); }
+  .work-dark .work-item-thumb {
+    background: rgba(255,255,255,0.03);
+    border-color: rgba(255,255,255,0.08);
+  }
+  .work-dark .thumb-label { color: rgba(255,255,255,0.15); }
+  .work-dark .work-cat { color: rgba(245,241,235,0.4); }
+  .work-dark .work-title { color: var(--cream); }
+  .work-dark .work-title em { color: var(--gold); }
+  .work-dark .work-desc { color: rgba(245,241,235,0.5); }
+
+  /* ── DISCIPLINE — light ── */
+  .discipline {
+    background: var(--cream);
+    padding: 120px 48px;
+  }
+  .discipline-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+  }
+  .discipline-left h2 {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: clamp(34px, 4vw, 52px); font-weight: 400; line-height: 1.1;
+    color: var(--ink); margin-bottom: 28px;
+  }
+  .discipline-left h2 em { font-style: italic; color: var(--terracotta); }
+  .body-text { font-size: 18px; font-weight: 300; line-height: 1.75; color: #3a3632; }
+  .body-text + .body-text { margin-top: 20px; }
+  .discipline-right { padding-top: 64px; }
+  .service-row { border-top: 1px solid var(--border); }
+  .service-item {
+    display: grid; grid-template-columns: 140px 1fr;
+    gap: 24px; padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .svc-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--mid); padding-top: 3px;
+  }
+  .svc-name { font-size: 15px; font-weight: 400; color: var(--ink); }
+
+  /* ── STATEMENT — dark ── */
+  .statement {
+    background: var(--ink);
+    padding: 120px 48px;
+  }
+  .statement-inner { max-width: 800px; margin: 0 auto; text-align: center; }
+  .statement-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 40px;
+  }
+  .statement-quote {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: clamp(28px, 4vw, 52px); font-weight: 400; line-height: 1.2;
+    color: var(--cream); margin-bottom: 48px;
+  }
+  .statement-quote em { font-style: italic; color: var(--gold); }
+  .statement-cta {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--cream); text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    padding-bottom: 4px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .statement-cta:hover { color: var(--gold); border-color: var(--gold); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 40px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-credit {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(245,241,235,0.3);
+  }
+  .footer-nav { display: flex; gap: 32px; }
+  .footer-nav a {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(245,241,235,0.4); text-decoration: none;
+    border-bottom: 1px solid transparent; transition: color 0.2s, border-color 0.2s;
+  }
+  .footer-nav a:hover { color: var(--cream); border-color: var(--cream); }
+
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    .hero { padding: 0 24px 64px; }
+    .work, .work-dark, .discipline, .statement, .discipline-inner { padding: 80px 24px; }
+    .work-grid { grid-template-columns: 1fr; }
+    .work-item.featured { grid-column: span 1; }
+    .discipline-inner { grid-template-columns: 1fr; gap: 48px; }
+    .hero-meta { flex-wrap: wrap; gap: 24px; }
+    footer { flex-direction: column; gap: 20px; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+
+<nav>
+  <a class="nav-logo" href="bastien-index.html">Bastien Design</a>
+  <div class="nav-links">
+    <a href="bastien-index.html" class="active">Work</a>
+    <a href="bastien-about.html">About</a>
+    <a href="#">Contact</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-label reveal">Brand Identity — Creative Direction — Hospitality</p>
+    <h1 class="hero-title reveal">Culture<br>is the<br><em>brief.</em></h1>
+    <p class="hero-sub reveal">Bastien Design builds hospitality brands, cultural identities, and content strategies for the spaces where design and place converge.</p>
+    <div class="hero-meta reveal">
+      <div class="meta-item">
+        <span class="meta-key">Studio</span>
+        <span class="meta-val">Bastien Design</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-key">Based</span>
+        <span class="meta-val">Brooklyn, New York</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-key">Focus</span>
+        <span class="meta-val">Hospitality — Cultural Identity — Brand Strategy</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-key">Designer</span>
+        <span class="meta-val">Patricia Germain</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SELECTED WORK — light ── -->
+<section class="work">
+  <div class="work-inner">
+    <p class="section-label reveal">Selected Work</p>
+    <div class="work-grid reveal">
+
+      <!-- Le Caye Bastien — featured -->
+      <a class="work-item featured" href="le-caye-bastien-case-study.html">
+        <div class="work-item-thumb">
+          <span class="thumb-label">Project Thumbnail</span>
+        </div>
+        <div class="work-item-meta">
+          <p class="work-cat">Hospitality Branding — Speculative — 2025</p>
+          <h2 class="work-title">Le Caye <em>Bastien</em></h2>
+          <p class="work-desc">A luxury boutique hotel concept rooted in Haitian cultural identity. Designed as a narrative intervention — repositioning Jacmel within the global luxury conversation.</p>
+        </div>
+      </a>
+
+      <!-- Anju -->
+      <a class="work-item" href="#">
+        <div class="work-item-thumb">
+          <span class="thumb-label">Project Thumbnail</span>
+        </div>
+        <div class="work-item-meta">
+          <p class="work-cat">Hospitality Branding — Speculative — 2025</p>
+          <h2 class="work-title"><em>Anju</em></h2>
+          <p class="work-desc">A modern Korean bar and lounge brand built on traditional pattern systems, hanok architecture, and the specific energy of a late-night neighborhood space.</p>
+        </div>
+      </a>
+
+      <!-- Haiti Tourism Board -->
+      <a class="work-item" href="#">
+        <div class="work-item-thumb">
+          <span class="thumb-label">Project Thumbnail</span>
+        </div>
+        <div class="work-item-meta">
+          <p class="work-cat">Campaign Design — Speculative — 2025</p>
+          <h2 class="work-title">Fann Men / <em>Jacmel</em></h2>
+          <p class="work-desc">A two-phase OOH and digital campaign for the Haiti Tourism Board repositioning Jacmel as a cultural design destination for international audiences.</p>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── MORE WORK — dark ── -->
+<section class="work-dark">
+  <div class="work-inner">
+    <p class="section-label reveal">More Work</p>
+    <div class="work-grid reveal">
+
+      <!-- CVTC -->
+      <a class="work-item" href="#">
+        <div class="work-item-thumb">
+          <span class="thumb-label">Project Thumbnail</span>
+        </div>
+        <div class="work-item-meta">
+          <p class="work-cat">Brand Identity — Client — 2024</p>
+          <h2 class="work-title">Crime Victims<br>Treatment <em>Center</em></h2>
+          <p class="work-desc">A full visual identity redesign for a New York nonprofit — building a brand system that conveys strength and trust without replicating the visual language of crisis.</p>
+        </div>
+      </a>
+
+      <!-- The Cultural Brief -->
+      <a class="work-item" href="#">
+        <div class="work-item-thumb">
+          <span class="thumb-label">Project Thumbnail</span>
+        </div>
+        <div class="work-item-meta">
+          <p class="work-cat">Content Strategy — Personal — 2025</p>
+          <h2 class="work-title">The Cultural <em>Brief</em></h2>
+          <p class="work-desc">A TikTok-primary design and travel channel built on a single premise: every city is a brief a designer reads. Content strategy, episode development, and channel identity.</p>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── DISCIPLINE — light ── -->
+<section class="discipline">
+  <div class="discipline-inner">
+    <div class="discipline-left reveal">
+      <p class="section-label">What We Do</p>
+      <h2>Identity built<br>around <em>culture,</em><br>place, and intention.</h2>
+      <p class="body-text">Bastien Design specializes in hospitality brands and culturally driven identities — the kind of work where atmosphere, strategy, and visual language have to operate as one. Every project begins with understanding the culture a brand is trying to speak to.</p>
+      <p class="body-text">The studio works across brand identity, creative direction, and marketing strategy, with a particular focus on spaces that carry meaning: hotels, bars, lounge concepts, cultural platforms, and destination campaigns.</p>
+    </div>
+    <div class="discipline-right reveal">
+      <div class="service-row">
+        <div class="service-item">
+          <span class="svc-num">01</span>
+          <span class="svc-name">Brand Identity & Visual Systems</span>
+        </div>
+        <div class="service-item">
+          <span class="svc-num">02</span>
+          <span class="svc-name">Hospitality Branding</span>
+        </div>
+        <div class="service-item">
+          <span class="svc-num">03</span>
+          <span class="svc-name">Cultural Identity & Place-Based Branding</span>
+        </div>
+        <div class="service-item">
+          <span class="svc-num">04</span>
+          <span class="svc-name">Brand Strategy & Positioning</span>
+        </div>
+        <div class="service-item">
+          <span class="svc-num">05</span>
+          <span class="svc-name">Campaign Design & Art Direction</span>
+        </div>
+        <div class="service-item">
+          <span class="svc-num">06</span>
+          <span class="svc-name">Content Strategy & Creative Direction</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATEMENT — dark ── -->
+<section class="statement">
+  <div class="statement-inner reveal">
+    <p class="statement-eyebrow">The Studio</p>
+    <p class="statement-quote">Every city has a<br>design language.<br><em>We know how to read it.</em></p>
+    <a href="bastien-about.html" class="statement-cta">About the Studio →</a>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-credit">Bastien Design · Brooklyn, New York · 2025</span>
+  <nav class="footer-nav">
+    <a href="bastien-index.html">Work</a>
+    <a href="bastien-about.html">About</a>
+    <a href="#">Contact</a>
+  </nav>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

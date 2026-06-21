@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Cultural Brief — Bastien Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500&family=DM+Serif+Display:ital@0;1&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0E0E0E;
+    --cream: #F5F4F0;
+    --warm-white: #faf9f6;
+    --accent: #1a3a52;
+    --accent-warm: #E2A820;
+    --gold: #E2A820;
+    --mid: #6b6560;
+    --border: rgba(14,14,14,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Crimson Pro', Georgia, serif; background: var(--cream); color: var(--ink); cursor: none; overflow-x: hidden; }
+
+  #cursor { width: 10px; height: 10px; background: var(--ink); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: transform 0.15s, background 0.2s; }
+  #cursor.hover { transform: translate(-50%,-50%) scale(3.5); background: var(--accent-warm); }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 22px 48px; display: flex; align-items: center; justify-content: space-between; transition: background 0.4s; }
+  nav.on-light { background: rgba(245,241,235,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  nav.on-dark  { background: rgba(15,14,12,0.88); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .nav-logo { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; }
+  nav.on-light .nav-logo { color: var(--ink); }
+  nav.on-dark  .nav-logo { color: var(--cream); }
+  .nav-back { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.2s; }
+  nav.on-light .nav-back { color: var(--mid); }
+  nav.on-dark  .nav-back { color: rgba(245,241,235,0.55); }
+  .nav-back:hover { border-color: currentColor; }
+
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* HERO */
+  .hero { background: var(--ink); min-height: 100vh; display: grid; grid-template-rows: 1fr auto; padding: 0 48px 64px; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: 40%; right: -10%; width: 500px; height: 500px; border: 1px solid rgba(255,255,255,0.05); border-radius: 50%; transform: translateY(-50%); pointer-events: none; }
+  .hero-content { display: flex; flex-direction: column; justify-content: flex-end; padding-top: 160px; max-width: 900px; position: relative; }
+  .hero-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-warm); margin-bottom: 32px; }
+  .hero-title { font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(48px, 7.5vw, 96px); font-weight: 400; line-height: 0.95; color: var(--cream); }
+  .hero-title em { font-style: italic; color: var(--gold); display: block; }
+  .hero-sub { font-size: 20px; font-weight: 300; line-height: 1.6; color: rgba(245,241,235,0.65); max-width: 540px; margin-top: 28px; }
+  .hero-meta { display: flex; gap: 48px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 32px; margin-top: 64px; }
+  .meta-item { display: flex; flex-direction: column; gap: 6px; }
+  .meta-key { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(245,241,235,0.38); }
+  .meta-val { font-size: 13px; font-weight: 300; color: rgba(245,241,235,0.8); }
+
+  /* OVERVIEW */
+  .overview { background: var(--warm-white); padding: 120px 48px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; max-width: 1100px; margin: 0 auto; }
+  .section-label { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mid); margin-bottom: 40px; }
+  .overview-left h2 { font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(34px, 4vw, 52px); font-weight: 400; line-height: 1.1; color: var(--ink); margin-bottom: 28px; }
+  .overview-left h2 em { font-style: italic; color: var(--accent-warm); }
+  .body-text { font-size: 18px; font-weight: 300; line-height: 1.75; color: #3a3632; }
+  .body-text + .body-text { margin-top: 20px; }
+  .overview-right { padding-top: 64px; }
+  .stat-row { display: flex; flex-direction: column; border-top: 1px solid var(--border); }
+  .stat-item { display: grid; grid-template-columns: 140px 1fr; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--border); }
+  .stat-key { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); padding-top: 3px; }
+  .stat-val { font-size: 15px; font-weight: 300; line-height: 1.5; color: var(--ink); }
+
+  /* FORMAT — dark */
+  .format { background: var(--ink); padding: 120px 48px; }
+  .format-inner { max-width: 1100px; margin: 0 auto; }
+  .format .section-label { color: rgba(245,241,235,0.35); }
+  .format-title { font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(34px, 4vw, 52px); font-weight: 400; line-height: 1.1; color: var(--cream); margin-bottom: 64px; max-width: 700px; }
+  .format-title em { font-style: italic; color: var(--gold); }
+  .beats { display: flex; flex-direction: column; border-top: 1px solid rgba(255,255,255,0.08); }
+  .beat { display: grid; grid-template-columns: 80px 1fr 1fr; gap: 32px; padding: 32px 0; border-bottom: 1px solid rgba(255,255,255,0.08); align-items: start; }
+  .beat-num { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(245,241,235,0.3); padding-top: 3px; }
+  .beat-name { font-family: 'DM Serif Display', Georgia, serif; font-size: 20px; font-weight: 400; color: var(--cream); }
+  .beat-desc { font-size: 16px; font-weight: 300; line-height: 1.7; color: rgba(245,241,235,0.56); }
+
+  /* BRAND IDENTITY — light */
+  .brand-identity { background: var(--cream); padding: 120px 48px; }
+  .brand-identity-inner { max-width: 1100px; margin: 0 auto; }
+  .brand-title { font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(34px, 4vw, 52px); font-weight: 400; line-height: 1.1; color: var(--ink); margin-bottom: 64px; }
+  .brand-title em { font-style: italic; color: var(--accent-warm); }
+
+  /* LOGO IMAGE GRID */
+  .logo-grid { display: grid; gap: 2px; max-width: 1100px; margin: 0 auto; }
+  .logo-grid.two { grid-template-columns: 1fr 1fr; }
+  .logo-cell { background: #0E0E0E; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+  .logo-cell img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .logo-cell.tall { min-height: 320px; }
+  .logo-cell.short { min-height: 200px; }
+  .logo-cell-label { position: absolute; bottom: 12px; left: 16px; font-family: 'IBM Plex Mono', monospace; font-size: 8px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.3); }
+
+  /* PLACEHOLDER (dark) */
+  .placeholder { background: rgba(255,255,255,0.04); border: 1px dashed rgba(255,255,255,0.12); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 24px; min-height: 240px; gap: 12px; }
+  .placeholder.short { min-height: 160px; }
+  .ph-label { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.25); }
+  .ph-desc { font-size: 13px; font-weight: 300; color: rgba(255,255,255,0.15); line-height: 1.5; }
+
+  /* PLACEHOLDER (light) */
+  .placeholder-light { background: rgba(0,0,0,0.03); border: 1px dashed rgba(0,0,0,0.14); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 24px; min-height: 240px; gap: 12px; }
+  .placeholder-light.short { min-height: 160px; }
+  .ph-label-light { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(0,0,0,0.22); }
+  .ph-desc-light { font-size: 13px; font-weight: 300; color: rgba(0,0,0,0.18); line-height: 1.5; }
+
+  /* PRODUCTION — dark */
+  .production { background: var(--ink); padding: 120px 48px; }
+  .production-inner { max-width: 1100px; margin: 0 auto; }
+  .production .section-label { color: rgba(245,241,235,0.35); }
+  .production-title { font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(28px, 3vw, 40px); font-weight: 400; line-height: 1.2; color: var(--cream); margin-bottom: 64px; max-width: 600px; }
+  .production-title em { font-style: italic; color: var(--gold); }
+
+  /* VIDEO EMBED */
+  .video-wrapper { position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 1100px; margin-bottom: 2px; }
+  .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+  .video-caption { display: flex; justify-content: space-between; align-items: center; padding: 14px 0 32px; }
+  .video-caption span { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(245,241,235,0.35); }
+
+  /* REFRAME */
+  .reframe { background: var(--accent); padding: 120px 48px; }
+  .reframe-inner { max-width: 800px; margin: 0 auto; text-align: center; }
+  .reframe-eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 40px; }
+  .reframe-quote { font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(28px, 4vw, 52px); font-weight: 400; line-height: 1.2; color: var(--cream); margin-bottom: 32px; }
+  .reframe-quote em { font-style: italic; color: var(--gold); }
+  .reframe-body { font-size: 18px; font-weight: 300; line-height: 1.75; color: rgba(245,241,235,0.62); max-width: 600px; margin: 0 auto; }
+
+  /* DELIVERABLES */
+  .deliverables { background: var(--warm-white); padding: 120px 48px; }
+  .deliverables-inner { max-width: 1100px; margin: 0 auto; }
+  .deliverables-title { font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(34px, 4vw, 52px); font-weight: 400; line-height: 1.1; color: var(--ink); margin-bottom: 64px; }
+  .deliverables-title em { font-style: italic; color: var(--accent-warm); }
+  .deliverable-list { display: flex; flex-direction: column; border-top: 1px solid var(--border); }
+  .deliverable-item { display: grid; grid-template-columns: 60px 1fr 1fr; gap: 32px; padding: 28px 0; border-bottom: 1px solid var(--border); align-items: start; }
+  .d-num { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: var(--mid); padding-top: 3px; }
+  .d-title { font-size: 17px; font-weight: 400; color: var(--ink); line-height: 1.4; }
+  .d-desc { font-size: 15px; font-weight: 300; color: var(--mid); line-height: 1.6; }
+
+  /* REFLECTION */
+  .reflection { background: var(--ink); padding: 120px 48px; }
+  .reflection-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .reflection-left h2 { font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(28px, 3.5vw, 46px); font-weight: 400; line-height: 1.15; color: var(--cream); margin-bottom: 28px; }
+  .reflection-left h2 em { font-style: italic; color: var(--gold); }
+  .reflection-left p { font-size: 18px; font-weight: 300; line-height: 1.75; color: rgba(245,241,235,0.62); }
+  .reflection-left p + p { margin-top: 20px; }
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 20px; }
+  .tag { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(245,241,235,0.5); border: 1px solid rgba(255,255,255,0.1); padding: 8px 14px; }
+
+  footer { background: var(--ink); border-top: 1px solid rgba(255,255,255,0.08); padding: 40px 48px; display: flex; align-items: center; justify-content: space-between; }
+  .footer-credit { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(245,241,235,0.3); }
+  .footer-next { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(245,241,235,0.4); text-decoration: none; border-bottom: 1px solid transparent; transition: color 0.2s, border-color 0.2s; }
+  .footer-next:hover { color: var(--cream); border-color: var(--cream); }
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+
+<nav id="mainNav" class="on-dark">
+  <a class="nav-logo" href="#">Bastien Design</a>
+  <a class="nav-back" href="#">← All Work</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" data-theme="dark">
+  <div class="hero-content">
+    <p class="hero-label reveal">Content Channel — Brand Identity — 2025</p>
+    <h1 class="hero-title reveal">The Cultural<br><em>Brief.</em></h1>
+    <p class="hero-sub reveal">Every city is a brief a designer reads. A TikTok-primary, YouTube-secondary content channel that decodes cities through the lens of design — the architecture, hospitality, signage, and history that shape how a place looks and feels.</p>
+    <div class="hero-meta reveal">
+      <div class="meta-item">
+        <span class="meta-key">Studio</span>
+        <span class="meta-val">Bastien Design</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-key">Category</span>
+        <span class="meta-val">Content Channel / Brand Identity</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-key">Platforms</span>
+        <span class="meta-val">TikTok — YouTube</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-key">Handle</span>
+        <span class="meta-val">@bastiendesign</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section class="overview" data-theme="light">
+  <div class="two-col">
+    <div class="overview-left reveal">
+      <p class="section-label">01 — The Premise</p>
+      <h2>Every city is<br>a brief a designer<br><em>reads.</em></h2>
+      <p class="body-text">Most design content explains what something looks like. The Cultural Brief explains why. It takes the designer's way of reading a place — the way 70 countries of travel and 18 years in hospitality trains your eye — and makes that analysis visible to an audience that wants to understand how culture becomes form.</p>
+      <p class="body-text">The channel opens on a place, names a tension, builds cultural and historical context, and lands on a reframe. That structure is consistent across every episode, whether the subject is Korean shop-front typography, a silversmith's studio on Eulji-ro, or the way a city decides what its streets should sound like.</p>
+    </div>
+    <div class="overview-right reveal">
+      <div class="stat-row">
+        <div class="stat-item">
+          <span class="stat-key">Format</span>
+          <span class="stat-val">Open on place — name tension — build analysis — land on reframe</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-key">Primary Platform</span>
+          <span class="stat-val">TikTok — 75 to 90 second short-form essays in motion</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-key">Secondary Platform</span>
+          <span class="stat-val">YouTube — long-form 8 to 20 minute documentary format</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-key">Episodes in Development</span>
+          <span class="stat-val">Korean typography, Eulji-ro silversmith (AEPICE), Seoul craft series</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMAT — dark -->
+<section class="format" data-theme="dark">
+  <div class="format-inner">
+    <p class="section-label reveal">02 — Episode Architecture</p>
+    <h2 class="format-title reveal">The structure<br>that makes every<br><em>episode work.</em></h2>
+    <div class="beats reveal">
+      <div class="beat">
+        <span class="beat-num">01</span>
+        <span class="beat-name">Open on Place</span>
+        <span class="beat-desc">Every episode begins in location. No introduction, no context. Just the place filling the frame. The viewer is somewhere before they know why. The visual does the work that a title card cannot.</span>
+      </div>
+      <div class="beat">
+        <span class="beat-num">02</span>
+        <span class="beat-name">Name the Tension</span>
+        <span class="beat-desc">The hook identifies a contradiction or friction — something that doesn't immediately make sense about how this place looks. The 1970s shop signs surviving in modern Seoul. The silversmith working wax on the street where neon signs used to be hand-painted. The tension is what keeps the viewer through.</span>
+      </div>
+      <div class="beat">
+        <span class="beat-num">03</span>
+        <span class="beat-name">Build the Analysis</span>
+        <span class="beat-desc">Cultural and historical context builds in layers. What was here before. What changed. Why this specific visual language emerged. Who made these decisions and what they were responding to. The analysis is always grounded in something specific — a person, a craft, a date, a material.</span>
+      </div>
+      <div class="beat">
+        <span class="beat-num">04</span>
+        <span class="beat-name">The Reframe</span>
+        <span class="beat-desc">Every episode lands on a reframe — a new way of seeing the original image that the viewer could not have arrived at without the analysis. The sign isn't just old. The smith isn't just traditional. Something is being held that the city has not yet let go of, and the episode names what that is.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRAND IDENTITY — light -->
+<section class="brand-identity" data-theme="light">
+  <div class="brand-identity-inner">
+    <p class="section-label reveal">03 — Channel Brand Identity</p>
+    <h2 class="brand-title reveal">The visual<br>language of<br><em>the channel.</em></h2>
+
+    <!-- PRIMARY LOCKUP — full width -->
+    <div class="logo-grid reveal" style="margin-bottom: 2px;">
+      <div class="logo-cell tall" style="min-height: 400px;">
+        <img src="Theculturalbrieflogo-02.PNG" alt="The Cultural Brief primary logo — full lockup">
+        <span class="logo-cell-label">Primary Lockup — Dark Ground</span>
+      </div>
+    </div>
+
+    <!-- ALTERNATE LOCKUP + BRIEF ISOLATED -->
+    <div class="logo-grid two reveal" style="margin-bottom: 2px;">
+      <div class="logo-cell tall">
+        <img src="Theculturalbrieflogo-04.PNG" alt="The Cultural Brief alternate lockup">
+        <span class="logo-cell-label">Alternate Position — Left Aligned</span>
+      </div>
+      <div class="logo-grid" style="display:grid; grid-template-rows:1fr 1fr; gap:2px; height:100%;">
+        <div class="logo-cell" style="background:#ffffff;">
+          <img src="Theculturalbrieflogo-01.PNG" alt="BRIEF wordmark — centered with rule">
+          <span class="logo-cell-label" style="color:rgba(0,0,0,0.3);">BRIEF — Centered</span>
+        </div>
+        <div class="logo-cell" style="background:#ffffff;">
+          <img src="Theculturalbrieflogo-03.PNG" alt="BRIEF wordmark — right aligned">
+          <span class="logo-cell-label" style="color:rgba(0,0,0,0.3);">BRIEF — Right Aligned</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DESIGNERS STUDIO SUB-BRAND -->
+    <div class="logo-grid two reveal" style="margin-bottom: 48px;">
+      <div class="logo-cell tall">
+        <img src="Theculturalbrieflogo-05.PNG" alt="Designers Studio — white lockup">
+        <span class="logo-cell-label">Designers Studio Sub-brand — White</span>
+      </div>
+      <div class="logo-cell tall" style="background:#ffffff;">
+        <img src="Theculturalbrieflogo-06.PNG" alt="Designers Studio — gold lockup">
+        <span class="logo-cell-label" style="color:rgba(0,0,0,0.3);">Designers Studio Sub-brand — Gold</span>
+      </div>
+    </div>
+
+    <!-- SYSTEM NOTES -->
+    <div class="reveal" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:1px; background:var(--border); border:1px solid var(--border);">
+      <div style="background:#F5F4F0; padding:32px 28px;">
+        <p style="font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:0.14em; text-transform:uppercase; color:var(--mid); margin-bottom:16px;">Color System</p>
+        <div style="display:flex; gap:6px; margin-bottom:16px;">
+          <div style="flex:1; height:48px; background:#0E0E0E;"></div>
+          <div style="flex:1; height:48px; background:#F5F4F0; border:1px solid rgba(0,0,0,0.1);"></div>
+          <div style="flex:1; height:48px; background:#E2A820;"></div>
+        </div>
+        <p style="font-family:'IBM Plex Mono',monospace; font-size:9px; color:var(--mid); line-height:1.9;">Ink #0E0E0E<br>Paper #F5F4F0<br>Kodak Gold #E2A820</p>
+      </div>
+      <div style="background:#F5F4F0; padding:32px 28px;">
+        <p style="font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:0.14em; text-transform:uppercase; color:var(--mid); margin-bottom:16px;">Type System</p>
+        <p style="font-family:'Bebas Neue',sans-serif; font-size:22px; color:#0E0E0E; letter-spacing:0.02em; margin-bottom:4px;">Bebas Neue</p>
+        <p style="font-family:'DM Sans',sans-serif; font-size:13px; font-weight:500; color:#0E0E0E; letter-spacing:0.55em; text-transform:uppercase; margin-bottom:16px;">THE</p>
+        <p style="font-family:'IBM Plex Mono',monospace; font-size:9px; color:var(--mid); line-height:1.8;">Bebas Neue Regular — CULTURAL, BRIEF<br>DM Sans Medium — THE at +550 tracking<br>Gold rule — same width as CULTURAL</p>
+      </div>
+      <div style="background:#F5F4F0; padding:32px 28px;">
+        <p style="font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:0.14em; text-transform:uppercase; color:var(--mid); margin-bottom:16px;">Lockup Variants</p>
+        <p style="font-family:'IBM Plex Mono',monospace; font-size:9px; color:var(--mid); line-height:1.8;">01 — Full name, centered<br>02 — Full name, left-aligned<br>03 — BRIEF isolated, center<br>04 — BRIEF isolated, right<br>05 — Designers Studio, white<br>06 — Designers Studio, gold</p>
+      </div>
+    </div>
+
+    <!-- REMAINING PLACEHOLDERS -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:2px; margin-top:2px;" class="reveal">
+      <div class="placeholder-light short">
+        <span class="ph-label-light">TikTok Phone Mockup</span>
+        <span class="ph-desc-light">Channel in context — Seoul photography</span>
+      </div>
+      <div class="placeholder-light short">
+        <span class="ph-label-light">Episode Card Template</span>
+        <span class="ph-desc-light">TikTok overlay and thumbnail system</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTION — dark -->
+<section class="production" data-theme="dark">
+  <div class="production-inner">
+    <p class="section-label reveal">04 — Production Work</p>
+    <p class="production-title reveal">The episode.<br><em>In the room.</em></p>
+
+    <!-- YOUTUBE EMBED — Channel Launch Teaser -->
+    <div class="video-wrapper reveal">
+      <iframe
+        src="https://www.youtube.com/embed/HxFpR7bxvOc"
+        title="The Cultural Brief — Channel Launch Teaser"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+    <div class="video-caption reveal">
+      <span>Channel Launch Teaser — Episode 001 — Seoul, South Korea</span>
+      <span>Designers Studio — 2026</span>
+    </div>
+
+    <!-- TWO REMAINING PLACEHOLDERS -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:2px;" class="reveal">
+      <div class="placeholder short">
+        <span class="ph-label">TikTok Phone Mockup</span>
+        <span class="ph-desc">Channel preview — Seoul photography, Euljiro alley</span>
+      </div>
+      <div class="placeholder short">
+        <span class="ph-label">AEPICE Silversmith — Storyboard</span>
+        <span class="ph-desc">Episode 02 visual storyboard — Eulji-ro, Seoul</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFRAME -->
+<section class="reframe" data-theme="dark">
+  <div class="reframe-inner reveal">
+    <p class="reframe-eyebrow">The Channel Premise</p>
+    <p class="reframe-quote">Most people visit places.<br><em>I read them.</em></p>
+    <p class="reframe-body">The Cultural Brief is built on the premise that every city communicates — in its signage, its materials, its spatial decisions, its persistence or erasure of what came before. A designer who has moved through 70 countries has developed an eye for that language. This channel is where that eye does its work in public.</p>
+  </div>
+</section>
+
+<!-- DELIVERABLES -->
+<section class="deliverables" data-theme="light">
+  <div class="deliverables-inner">
+    <p class="section-label reveal">05 — Deliverables</p>
+    <h2 class="deliverables-title reveal">What was<br><em>produced.</em></h2>
+    <div class="deliverable-list reveal">
+      <div class="deliverable-item">
+        <span class="d-num">01</span>
+        <span class="d-title">Content Strategy & Channel Brief</span>
+        <span class="d-desc">Platform strategy, episode architecture, audience definition, content pillars, posting cadence</span>
+      </div>
+      <div class="deliverable-item">
+        <span class="d-num">02</span>
+        <span class="d-title">Channel Brand Identity</span>
+        <span class="d-desc">Wordmark, icon mark, color system, typography, episode card template, brand principles</span>
+      </div>
+      <div class="deliverable-item">
+        <span class="d-num">03</span>
+        <span class="d-title">Channel Launch Teaser Script</span>
+        <span class="d-desc">30-second channel-level teaser for the full series, distinct from episode content</span>
+      </div>
+      <div class="deliverable-item">
+        <span class="d-num">04</span>
+        <span class="d-title">AEPICE Silversmith — Episode Script PDF</span>
+        <span class="d-desc">Episode 02 production script for designer Ji-ae Kim's studio on Eulji-ro, Seoul</span>
+      </div>
+      <div class="deliverable-item">
+        <span class="d-num">05</span>
+        <span class="d-title">Designers Studio YouTube Cover — Episode 001</span>
+        <span class="d-desc">Seoul edition cover — Bebas Neue and Kodak Gold type system applied to original photography</span>
+      </div>
+      <div class="deliverable-item">
+        <span class="d-num">06</span>
+        <span class="d-title">TikTok Phone Mockup</span>
+        <span class="d-desc">Interactive channel preview using AEPICE studio imagery — production asset for pitch and portfolio</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFLECTION -->
+<section class="reflection" data-theme="dark">
+  <div class="reflection-inner">
+    <div class="reflection-left reveal">
+      <h2>Design as<br><em>a way of seeing.</em></h2>
+      <p>The Cultural Brief is not a content strategy layered on top of a creative practice. It is the creative practice. The research that goes into each episode — the cultural history, the material references, the specific human beings whose work anchors every story — is the same research that informs brand identity work at the studio level.</p>
+      <p>The channel is where that thinking becomes public. Every episode makes a case for the same argument: that design is not decorative. It is a record of decisions made by people in specific circumstances, and reading those decisions carefully tells you something true about the place that made them.</p>
+    </div>
+    <div class="reflection-right reveal">
+      <div class="tag-cloud">
+        <span class="tag">Content Strategy</span>
+        <span class="tag">Channel Brand Identity</span>
+        <span class="tag">Script Writing</span>
+        <span class="tag">Storyboarding</span>
+        <span class="tag">TikTok</span>
+        <span class="tag">YouTube</span>
+        <span class="tag">Design Criticism</span>
+        <span class="tag">Cultural Analysis</span>
+        <span class="tag">Seoul</span>
+        <span class="tag">Typography</span>
+        <span class="tag">Place-Based Storytelling</span>
+        <span class="tag">Craft</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-credit">Bastien Design · The Cultural Brief · 2025</span>
+  <a href="#" class="footer-next">Next Project →</a>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => { cursor.style.left = e.clientX+'px'; cursor.style.top = e.clientY+'px'; });
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+  });
+  const nav = document.getElementById('mainNav');
+  const sections = document.querySelectorAll('[data-theme]');
+  function updateNav() {
+    const scrollY = window.scrollY;
+    let current = 'dark';
+    sections.forEach(s => { if (scrollY >= s.offsetTop - 80) current = s.dataset.theme; });
+    nav.className = 'on-' + current;
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
